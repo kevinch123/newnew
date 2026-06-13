@@ -12,6 +12,7 @@
 
 import { useState } from 'react';
 import Home from './components/Home';
+import LandingAmor from './components/LandingAmor';
 import MusicPlayer from './components/MusicPlayer';
 import Letters from './components/Letters';
 import YellowFlowers from './components/YellowFlowers';
@@ -22,6 +23,7 @@ function App() {
   // 'home' = pantalla principal
   // 'music' = reproductor de música
   // 'letter' = cartas
+  // 'landing' = pantalla de aterrizaje
   const [currentPage, setCurrentPage] = useState('home');
 
   // Función para cambiar de página
@@ -56,6 +58,10 @@ function App() {
       {/* PANTALLA FLORES AMARILLAS */}
       {currentPage === 'flowers' && (
         <YellowFlowers onBack={() => handleNavigate('home')} />
+      )}
+      {/* PANTALLA DE ATERRIZAJE */}
+      {currentPage === 'landing' && (
+        <LandingAmor onBack={() => handleNavigate('home')} />
       )}
     </div>
   );

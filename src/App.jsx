@@ -17,6 +17,7 @@ import MusicPlayer from './components/MusicPlayer';
 import Letters from './components/Letters';
 import YellowFlowers from './components/YellowFlowers';
 import Photos from './components/Photos';
+import Reasons from './components/Reasons';
 
 function App() {
   // Estado para controlar qué pantalla mostrar
@@ -24,6 +25,7 @@ function App() {
   // 'music' = reproductor de música
   // 'letter' = cartas
   // 'landing' = pantalla de aterrizaje
+  // 'reasons' = 100 razones
   const [currentPage, setCurrentPage] = useState('home');
 
   // Función para cambiar de página
@@ -62,6 +64,11 @@ function App() {
       {/* PANTALLA DE ATERRIZAJE */}
       {currentPage === 'landing' && (
         <LandingAmor onBack={() => handleNavigate('home')} />
+      )}
+
+      {/* PANTALLA DE RAZONES */}
+      {currentPage === 'reasons' && (
+        <Reasons onBack={() => handleNavigate('home')} />
       )}
     </div>
   );

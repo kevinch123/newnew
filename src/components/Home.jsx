@@ -196,6 +196,17 @@ function Home({ onNavigate }) {
       glowBg: 'radial-gradient(ellipse at 50% 120%, rgba(155,110,39,0.15) 0%, transparent 70%)',
       delay: 'fade-up-4',
     },
+    {
+      key: 'reasons',
+      icon: '❤️',
+      label: '100 Razones',
+      sub: 'Por qué te amo',
+      borderColor: 'rgba(192,56,85,0.2)',
+      shadowColor: 'rgba(192,56,85,0.08)',
+      shadowHover: 'rgba(192,56,85,0.25)',
+      glowBg: 'radial-gradient(ellipse at 50% 120%, rgba(192,56,85,0.15) 0%, transparent 70%)',
+      delay: 'fade-up-4',
+    },
   ];
 
   // ----------------------------------------------------------

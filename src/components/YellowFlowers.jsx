@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import './YellowFlowers.css';
+import BackButton from './ui/BackButton';
 
 export default function YellowFlowers({ onBack }) {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -11,9 +12,7 @@ export default function YellowFlowers({ onBack }) {
 
   return (
     <div className={`flowers-wrapper ${!isLoaded ? 'not-loaded' : ''}`}>
-      <button onClick={onBack} className="fixed top-6 left-6 z-50 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 text-white px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-2 hover:scale-105">
-        <span>←</span> Volver
-      </button>
+      <BackButton onClick={onBack} />
 
       <div className="night"></div>
       

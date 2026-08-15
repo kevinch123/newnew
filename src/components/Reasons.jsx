@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import BackButton from './ui/BackButton';
 
 const REASONS = [
   "Por la forma en que sonríes cuando me ves.",
@@ -147,31 +148,7 @@ function Reasons({ onBack }) {
       overflow: 'hidden',
     }}>
       {/* Botón de volver */}
-      <button
-        onClick={onBack}
-        style={{
-          position: 'absolute',
-          top: '24px',
-          left: '24px',
-          zIndex: 50,
-          background: 'rgba(255,255,255,0.1)',
-          border: '1px solid rgba(255,255,255,0.2)',
-          color: '#fff',
-          padding: '8px 16px',
-          borderRadius: '999px',
-          cursor: 'pointer',
-          backdropFilter: 'blur(10px)',
-          fontFamily: "'Jost', sans-serif",
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          transition: 'all 0.3s ease',
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.2)'}
-        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.1)'}
-      >
-        <span>←</span> Volver
-      </button>
+      <BackButton onClick={onBack} />
 
       {/* Fondos decorativos */}
       <div style={{

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import BackButton from './ui/BackButton';
 
 import foto1 from '../assets/photos/foto1.jpg';
 import foto2 from '../assets/photos/foto2.jpeg';
@@ -171,24 +172,7 @@ export default function Photos({ onBack }) {
       <div ref={particlesRef} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }} />
 
       {/* ── BOTÓN VOLVER ── */}
-      <button
-        onClick={onBack}
-        style={{
-          position: 'fixed', top: '16px', left: '16px', zIndex: 30,
-          background: 'rgba(15,6,8,0.8)',
-          backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(201,168,76,0.3)',
-          color: 'rgba(201,168,76,0.8)',
-          borderRadius: '20px',
-          padding: '6px 16px',
-          fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase',
-          cursor: 'pointer',
-          display: 'flex', alignItems: 'center', gap: '6px',
-          fontFamily: "'Jost', sans-serif",
-        }}
-      >
-        ← Volver
-      </button>
+      <BackButton onClick={onBack} style={{ position: 'fixed', top: '16px', left: '16px' }} />
 
       {/* ── HEADER ── */}
       <div style={{

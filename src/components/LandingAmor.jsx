@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import BackButton from './ui/BackButton';
 import cancion from '../assets/music/SongForMyLove.mp3';
 
 import foto1 from '../assets/photos/foto1.jpg';
@@ -360,25 +361,7 @@ function LandingAmor({ onBack }) {
       <MusicBar audioRef={audioRef} audioSrc={AUDIO_SRC} />
 
       {/* ── BOTÓN VOLVER ── */}
-      <button
-        onClick={onBack}
-        style={{
-          position: 'fixed', top: '60px', left: '16px', zIndex: 99,
-          background: 'rgba(15,6,8,0.75)',
-          backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(201,168,76,0.3)',
-          color: 'rgba(201,168,76,0.8)',
-          borderRadius: '20px',
-          padding: '6px 14px',
-          fontSize: '12px',
-          letterSpacing: '2px',
-          textTransform: 'uppercase',
-          cursor: 'pointer',
-          display: 'flex', alignItems: 'center', gap: '6px',
-        }}
-      >
-        ← Volver
-      </button>
+      <BackButton onClick={onBack} style={{ position: 'fixed', top: '60px', left: '16px', zIndex: 99 }} />
 
       {/* ── HERO ── */}
       <section style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', padding: '120px 20px 80px', textAlign: 'center' }}>

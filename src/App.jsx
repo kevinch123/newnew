@@ -3,11 +3,6 @@
  * 
  * Este es el componente raíz de la aplicación.
  * Maneja la navegación entre diferentes pantallas.
- * 
- * CÓMO FUNCIONA:
- * 1. Usa useState para controlar qué pantalla mostrar
- * 2. Home es la pantalla principal
- * 3. MusicPlayer es el reproductor de música
  */
 
 import { useState } from 'react';
@@ -18,71 +13,65 @@ import Letters from './components/Letters';
 import YellowFlowers from './components/YellowFlowers';
 import Photos from './components/Photos';
 import Reasons from './components/Reasons';
+import BackButton from './components/ui/BackButton';
+
+// Nuevos componentes agrupadores
+import Journey from './components/Journey';
+import Memories from './components/Memories';
+import Months from './components/Months';
 
 function App() {
-  // Estado para controlar qué pantalla mostrar
-  // 'home' = pantalla principal
-  // 'music' = reproductor de música
-  // 'letter' = cartas
-  // 'landing' = pantalla de aterrizaje
-  // 'reasons' = 100 razones
   const [currentPage, setCurrentPage] = useState('home');
 
-  // Función para cambiar de página
   const handleNavigate = (page) => {
     setCurrentPage(page);
   };
 
   return (
     <div className="app-container">
-      {/* Mostrar la pantalla según el estado */}
+      {/* ── MENÚ PRINCIPAL ── */}
       {currentPage === 'home' && (
         <Home onNavigate={handleNavigate} />
       )}
 
+      {/* ── AGRUPADORES NUEVOS ── */}
+      {currentPage === 'journey' && (
+        <Journey onNavigate={handleNavigate} onBack={() => handleNavigate('home')} />
+      )}
+      {currentPage === 'memories' && (
+        <Memories onNavigate={handleNavigate} onBack={() => handleNavigate('home')} />
+      )}
+      {currentPage === 'months' && (
+        <Months onBack={() => handleNavigate('home')} />
+      )}
+
+      {/* ── PANTALLAS INDIVIDUALES ── */}
       {currentPage === 'music' && (
         <div className="relative">
-          <BackButton onClick={() => handleNavigate('home')} />
+          <BackButton onClick={() => handleNavigate('home')} style={{ position: 'fixed', top: '20px', left: '20px', zIndex: 50 }} />
           <MusicPlayer />
         </div>
       )}
 
-      {/* PANTALLA DE CARTAS */}
+      {/* Vienen desde Memories */}
       {currentPage === 'letter' && (
-        <Letters onBack={() => handleNavigate('home')} />
+        <Letters onBack={() => handleNavigate('memories')} />
       )}
-
-      {/* PANTALLA RECUERDOS (FOTOS) */}
       {currentPage === 'photos' && (
-        <Photos onBack={() => handleNavigate('home')} />
+        <Photos onBack={() => handleNavigate('memories')} />
       )}
 
-      {/* PANTALLA FLORES AMARILLAS */}
-      {currentPage === 'flowers' && (
-        <YellowFlowers onBack={() => handleNavigate('home')} />
-      )}
-      {/* PANTALLA DE ATERRIZAJE */}
+      {/* Vienen desde Journey */}
       {currentPage === 'landing' && (
-        <LandingAmor onBack={() => handleNavigate('home')} />
+        <LandingAmor onBack={() => handleNavigate('journey')} />
       )}
-
-      {/* PANTALLA DE RAZONES */}
       {currentPage === 'reasons' && (
-        <Reasons onBack={() => handleNavigate('home')} />
+        <Reasons onBack={() => handleNavigate('journey')} />
+      )}
+      {currentPage === 'flowers' && (
+        <YellowFlowers onBack={() => handleNavigate('journey')} />
       )}
     </div>
-  );
-}
-
-// Componente pequeño para el botón de volver (para no repetir código)
-function BackButton({ onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      className="fixed top-6 left-6 z-50 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 text-white px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-2 hover:scale-105"
-    >
-      <span>←</span> Volver
-    </button>
   );
 }
 

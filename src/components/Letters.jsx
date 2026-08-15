@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import BackButton from './ui/BackButton';
 import LetterDisplay from './LetterDisplay';
 
 function Letters({ onBack }) {
@@ -175,23 +176,7 @@ function Letters({ onBack }) {
           transition: 'all 0.7s ease',
         }}>
           {/* Botón volver */}
-          <button
-            onClick={onBack}
-            style={{
-              background: 'rgba(15,6,8,0.75)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(201,168,76,0.3)',
-              color: 'rgba(201,168,76,0.8)',
-              borderRadius: '20px',
-              padding: '6px 16px',
-              fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase',
-              cursor: 'pointer',
-              display: 'flex', alignItems: 'center', gap: '6px',
-              flexShrink: 0,
-            }}
-          >
-            ← Volver
-          </button>
+          <BackButton onClick={onBack} style={{ position: 'relative', top: 'auto', left: 'auto', flexShrink: 0 }} />
 
           {/* Título */}
           <div style={{ textAlign: 'center', flex: 1 }}>

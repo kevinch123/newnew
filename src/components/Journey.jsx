@@ -98,20 +98,12 @@ const JOURNEY_CSS = `
 
 const STOPS = [
   {
-    id: 'landing',
-    title: 'El Comienzo',
-    date: 'Nuestra Historia',
-    desc: 'Donde empezó todo nuestro viaje juntos.',
-    icon: '📖',
+    id: 'quotes',
+    title: 'Voces del Corazón',
+    date: 'Frases para ti',
+    desc: 'Mensajes de nuestros personajes favoritos que expresan lo que siento.',
+    icon: '🎬',
     delay: '0.2s'
-  },
-  {
-    id: 'reasons',
-    title: '100 Razones',
-    date: 'Por qué te amo',
-    desc: 'Cien motivos por los que eres especial para mí.',
-    icon: '❤️',
-    delay: '0.5s'
   },
   {
     id: 'flowers',
@@ -119,7 +111,23 @@ const STOPS = [
     date: 'Solo para ti',
     desc: 'Un detalle brillante para iluminar tu día.',
     icon: '🌻',
+    delay: '0.5s'
+  },
+  {
+    id: 'reasons',
+    title: '100 Razones',
+    date: 'Por qué te amo',
+    desc: 'Cien motivos por los que eres especial para mí.',
+    icon: '❤️',
     delay: '0.8s'
+  },
+  {
+    id: 'landing',
+    title: 'El Comienzo',
+    date: 'Nuestra Historia',
+    desc: 'Donde empezó todo nuestro viaje juntos.',
+    icon: '📖',
+    delay: '1.1s'
   }
 ];
 

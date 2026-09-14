@@ -19,13 +19,20 @@ import BackButton from './components/ui/BackButton';
 import Journey from './components/Journey';
 import Memories from './components/Memories';
 import Months from './components/Months';
+import MovieQuotes from './components/MovieQuotes';
+import WelcomeLetter from './components/WelcomeLetter';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [hasReadWelcome, setHasReadWelcome] = useState(false);
 
   const handleNavigate = (page) => {
     setCurrentPage(page);
   };
+
+  if (!hasReadWelcome) {
+    return <WelcomeLetter onComplete={() => setHasReadWelcome(true)} />;
+  }
 
   return (
     <div className="app-container">
@@ -70,6 +77,9 @@ function App() {
       )}
       {currentPage === 'flowers' && (
         <YellowFlowers onBack={() => handleNavigate('journey')} />
+      )}
+      {currentPage === 'quotes' && (
+        <MovieQuotes onBack={() => handleNavigate('journey')} />
       )}
     </div>
   );

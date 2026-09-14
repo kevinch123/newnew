@@ -144,15 +144,14 @@ const MONTHS_DATA = [
     short: 'Un amor sólido.',
     message: 'Casi medio año... y mi amor por ti solo sigue creciendo. Me has demostrado lo hermoso que es tener a alguien que te valora y te cuida. Gracias por estos cinco meses de pura felicidad.'
   },
-  // {
-  //   num: 6,
-  //   status: 'special',
-  //   icon: '💖',
-  //   title: '¡Medio Año!',
-  //   short: 'Nuestro primer gran hito.',
-  //   message: '¡Felices 6 meses, mi amor! Medio año a tu lado y siento que te conozco de toda la vida, pero al mismo tiempo me emocionan todos los días que nos faltan por vivir. Has traído tanta luz, paz y alegría a mi vida. Eres increíble, inteligente y hermosa. Prometo seguir cuidando esto tan bonito que tenemos. ¡Vamos por muchos meses y años más! Te amo.'
-  // },
-  { num: 6, status: 'locked' },
+  {
+    num: 6,
+    status: 'special',
+    icon: '💖',
+    title: '¡Medio Año!',
+    short: 'Nuestro primer gran hito.',
+    message: '¡Felices 6 meses, mi amor! Medio año a tu lado y siento que te conozco de toda la vida, pero al mismo tiempo me emocionan todos los días que nos faltan por vivir. Has traído tanta luz, paz y alegría a mi vida. Eres increíble, inteligente y hermosa. Prometo seguir cuidando esto tan bonito que tenemos. ¡Vamos por muchos meses y años más! Te amo.'
+  },
   { num: 7, status: 'locked' },
   { num: 8, status: 'locked' },
   { num: 9, status: 'locked' },

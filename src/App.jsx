@@ -21,17 +21,40 @@ import Memories from './components/Memories';
 import Months from './components/Months';
 import MovieQuotes from './components/MovieQuotes';
 import WelcomeLetter from './components/WelcomeLetter';
+import ScratchGame from './components/ScratchGame';
+import PuzzleGame from './components/PuzzleGame';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
-  const [hasReadWelcome, setHasReadWelcome] = useState(false);
+  const [welcomeStep, setWelcomeStep] = useState('scratch'); // 'scratch' -> 'puzzle' -> 'done'
 
   const handleNavigate = (page) => {
     setCurrentPage(page);
   };
 
-  if (!hasReadWelcome) {
-    return <WelcomeLetter onComplete={() => setHasReadWelcome(true)} />;
+  if (welcomeStep === 'scratch') {
+    return (
+      <ScratchGame
+        onNext={() => setWelcomeStep('puzzle')}
+        onComplete={() => setWelcomeStep('done')}
+        onOpenLetter={() => {
+          setWelcomeStep('done');
+          setCurrentPage('letter');
+        }}
+      />
+    );
+  }
+
+  if (welcomeStep === 'puzzle') {
+    return (
+      <PuzzleGame
+        onComplete={() => setWelcomeStep('done')}
+        onOpenLetter={() => {
+          setWelcomeStep('done');
+          setCurrentPage('letter');
+        }}
+      />
+    );
   }
 
   return (
@@ -49,7 +72,7 @@ function App() {
         <Memories onNavigate={handleNavigate} onBack={() => handleNavigate('home')} />
       )}
       {currentPage === 'months' && (
-        <Months onBack={() => handleNavigate('home')} />
+        <Months onBack={() => handleNavigate('home')} onNavigate={handleNavigate} />
       )}
 
       {/* ── PANTALLAS INDIVIDUALES ── */}
@@ -80,6 +103,22 @@ function App() {
       )}
       {currentPage === 'quotes' && (
         <MovieQuotes onBack={() => handleNavigate('journey')} />
+      )}
+      {currentPage === 'welcome' && (
+        <WelcomeLetter onComplete={() => handleNavigate('home')} />
+      )}
+      {currentPage === 'puzzle' && (
+        <PuzzleGame
+          onComplete={() => handleNavigate('home')}
+          onOpenLetter={() => handleNavigate('letter')}
+        />
+      )}
+      {currentPage === 'scratch' && (
+        <ScratchGame
+          onNext={() => setCurrentPage('puzzle')}
+          onComplete={() => setCurrentPage('home')}
+          onOpenLetter={() => setCurrentPage('letter')}
+        />
       )}
     </div>
   );

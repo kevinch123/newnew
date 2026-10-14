@@ -40,6 +40,61 @@ function Letters({ onBack }) {
 
   const letters = [
     {
+      id: 8,
+      title: "Felices 7 Meses",
+      date: "Mes 7",
+      preview: "Hoy cumplimos 7 meses, mi vida. Parece increíble lo rápido que pasa el tiempo cuando soy tan feliz a tu lado...",
+      content: `Mi niña hermosa,
+
+Hoy cumplimos 7 meses juntos. Parece increíble lo rápido que vuela el tiempo cuando uno es verdaderamente feliz, pero al mismo tiempo siento que cada instante compartido ha dejado una huella profunda en mi corazón.
+
+Ya dejamos atrás el medio año, y este nuevo mes solo me confirma que elegirte cada día es la mejor decisión que he tomado en mi vida. Me encanta cómo hemos aprendido a entendernos, cómo nos apoyamos mutuamente y cómo celebramos cada momento como el gran equipo que somos.
+
+Quiero recordarte una vez más lo mucho que significas para mí y lo inmensamente orgulloso que estoy de ti. Admiro tu belleza que me deslumbra, esa inteligencia que me encanta y la fortaleza con la que enfrentas todo. Eres mi paz, mi sonrisa diaria y mi lugar seguro en este mundo.
+
+Gracias por estos siete meses llenos de ternura, de risas, de abrazos reconfortantes y de un amor sincero. Prometo seguir cuidando de ti, estando para ti incondicionalmente y amándote con todo mi corazón.
+
+Vamos por muchísimos meses y aventuras más juntos.`,
+      icon: "🌹",
+      author: "Tu Kevin ❤️",
+      accent: 'rgba(201,168,76,0.6)',
+      accentSoft: 'rgba(201,168,76,0.12)',
+    },
+    {
+      id: 7,
+      title: "Felices 6 Meses",
+      date: "Mes 6",
+      preview: "¡Medio año ya! El tiempo que hemos compartido ha sido el mejor de todos...",
+      content: `¡Felices 6 meses, mi amor!
+
+¡Medio año ya! El tiempo que hemos compartido, sinceramente, ha sido el mejor de todos.
+
+Sé que aunque han habido pequeños errores, siempre hemos podido afrontarlos y arreglarlos de la mejor manera. Lo más hermoso de nosotros es ser un gran equipo y poder afrontar todo lo que se nos venga juntos.
+
+Espero que sigamos creando muchos más momentos, viviendo muchos meses más y disfrutándolos al máximo. Te amo con todo mi corazón, eres lo mejor que tengo.`,
+      icon: "💖",
+      author: "Tu Kevin ❤️",
+      accent: 'rgba(192,56,85,0.6)',
+      accentSoft: 'rgba(192,56,85,0.12)',
+    },
+    {
+      id: 6,
+      title: "Mi Amor Hermosa",
+      date: "Mes 6",
+      preview: "Quería tomarme un segundo para decirte lo mucho que significas para mí y lo especial que eres...",
+      content: `Mi amor hermosa,
+
+Antes de que veas todo lo que preparé, quería tomarme un segundo para decirte lo mucho que significas para mí. Hice este pequeño espacio con todo mi corazón para recordarte lo especial que eres en mi vida.
+
+Quiero recordarte que eres una persona hermosa, y además de eso, me gusta mucho todo de ti. Admiro tu belleza, tu inteligencia y tu fortaleza. Eres mi lugar favorito y mi persona favorita.
+
+Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoyarte. Nunca olvides que tienes a alguien que te ama con todo el corazón y que jamás te dejará sola.`,
+      icon: "💌",
+      author: "Kevin Chachinoy",
+      accent: 'rgba(201,168,76,0.6)',
+      accentSoft: 'rgba(201,168,76,0.12)',
+    },
+    {
       id: 1,
       title: "Para esa nena linda",
       date: "----",

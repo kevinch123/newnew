@@ -173,10 +173,13 @@ function LetterDisplay({ letter, onClose }) {
                 de todo corazón,
               </p>
               <p style={{
-                fontFamily: "'Jost', sans-serif",
-                fontWeight: 200, fontSize: '12px',
-                letterSpacing: '4px', textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.4)',
+                fontFamily: letter.author ? "'Cormorant Garamond', serif" : "'Jost', sans-serif",
+                fontStyle: letter.author ? 'italic' : 'normal',
+                fontWeight: letter.author ? 400 : 200,
+                fontSize: letter.author ? '18px' : '12px',
+                letterSpacing: letter.author ? '1px' : '4px',
+                textTransform: letter.author ? 'none' : 'uppercase',
+                color: letter.author ? '#f5e09a' : 'rgba(255,255,255,0.4)',
               }}>
                 {letter.author || 'kevin'}
               </p>

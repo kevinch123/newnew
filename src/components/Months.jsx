@@ -146,13 +146,20 @@ const MONTHS_DATA = [
   },
   {
     num: 6,
-    status: 'special',
+    status: 'completed',
     icon: '💖',
     title: '¡Medio Año!',
     short: 'Nuestro primer gran hito.',
     message: '¡Felices 6 meses, mi amor! Medio año a tu lado y siento que te conozco de toda la vida, pero al mismo tiempo me emocionan todos los días que nos faltan por vivir. Has traído tanta luz, paz y alegría a mi vida. Eres increíble, inteligente y hermosa. Prometo seguir cuidando esto tan bonito que tenemos. ¡Vamos por muchos meses y años más! Te amo.'
   },
-  { num: 7, status: 'locked' },
+  {
+    num: 7,
+    status: 'special',
+    icon: '🌹',
+    title: '¡Siete Meses!',
+    short: 'Más unidos que nunca.',
+    message: '¡Felices 7 meses, mi niña hermosa! Ya dejamos atrás el medio año y cada nuevo día a tu lado me demuestra que eres lo mejor que me ha pasado. Me encanta cómo crecemos juntos, la complicidad que tenemos y cómo afrontamos todo como un gran equipo. Admiro tu belleza, tu inteligencia y tu fortaleza. Gracias por regalarme estos siete meses llenos de tanta felicidad y amor. ¡Vamos por muchísimos más! Te amo con toda mi alma.'
+  },
   { num: 8, status: 'locked' },
   { num: 9, status: 'locked' },
   { num: 10, status: 'locked' },
@@ -160,7 +167,7 @@ const MONTHS_DATA = [
   { num: 12, status: 'locked' },
 ];
 
-export default function Months({ onBack }) {
+export default function Months({ onBack, onNavigate }) {
   const [selectedMonth, setSelectedMonth] = useState(null);
   const [hearts, setHearts] = useState([]);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -366,6 +373,56 @@ export default function Months({ onBack }) {
             }}>
               {selectedMonth.message}
             </p>
+
+            {selectedMonth.num === 7 && onNavigate && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>
+                <button
+                  onClick={() => {
+                    setSelectedMonth(null);
+                    onNavigate('puzzle');
+                  }}
+                  style={{
+                    padding: '12px 24px',
+                    background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: '#1a080d',
+                    border: 'none',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 15px rgba(201,168,76,0.3)',
+                    transition: 'transform 0.2s',
+                  }}
+                >
+                  🧩 Jugar Rompecabezas del Mes 7 ✨
+                </button>
+
+                <button
+                  onClick={() => {
+                    setSelectedMonth(null);
+                    onNavigate('scratch');
+                  }}
+                  style={{
+                    padding: '10px 20px',
+                    background: 'rgba(201,168,76,0.1)',
+                    color: '#f5e09a',
+                    border: '1px solid rgba(201,168,76,0.3)',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '12px',
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                >
+                  🎰 Rasca y Gana Romántico
+                </button>
+              </div>
+            )}
 
             {/* Corazones flotantes para el mes especial */}
             {selectedMonth.status === 'special' && hearts.map(heart => (

@@ -69,7 +69,12 @@ import dicNavidadSonrisas from '../assets/photos/dic-navidad-sonrisas.jpg';
 import dicNavidadTunel from '../assets/photos/dic-navidad-tunel.jpg';
 import dicPostalNavidad from '../assets/photos/dic-postal-navidad.jpg';
 
-// ── Videos cortos del recap ──
+// ── Videos ──
+import recuerdo01 from '../assets/videos/recuerdo-01.mp4';
+import recuerdo02 from '../assets/videos/recuerdo-02.mp4';
+import recuerdo03 from '../assets/videos/recuerdo-03.mp4';
+import recuerdo04 from '../assets/videos/recuerdo-04.mp4';
+import recuerdo05 from '../assets/videos/recuerdo-05.mp4';
 import recapClipCorto from '../assets/videos/recap-clip-corto.mp4';
 import recapClipDestacado from '../assets/videos/recap-clip-destacado.mp4';
 
@@ -135,6 +140,11 @@ export const PHOTOS = {
 };
 
 export const VIDEOS = {
+  recuerdo01,
+  recuerdo02,
+  recuerdo03,
+  recuerdo04,
+  recuerdo05,
   recapClipCorto,
   recapClipDestacado,
 };

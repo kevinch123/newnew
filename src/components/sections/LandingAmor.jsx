@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import BackButton from '../ui/BackButton';
 import { PHOTOS, MUSIC } from '../../data/media';
 
-const FONT_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap";
-
 const CSS_ANIMATIONS = `
   @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
@@ -299,11 +297,6 @@ function LandingAmor({ onBack }) {
   const audioRef = useRef(null);
 
   useEffect(() => {
-    if (!document.getElementById('landing-fonts')) {
-      const link = document.createElement('link');
-      link.id = 'landing-fonts'; link.rel = 'stylesheet'; link.href = FONT_URL;
-      document.head.appendChild(link);
-    }
     if (!document.getElementById('landing-styles')) {
       const style = document.createElement('style');
       style.id = 'landing-styles'; style.textContent = CSS_ANIMATIONS;

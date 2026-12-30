@@ -12,16 +12,7 @@ function Letters({ onBack }) {
   const particlesRef = useRef(null);
 
   useEffect(() => {
-    setTimeout(() => setIsVisible(true), 100);
-
-    // Inyectar fuentes si no están (por si entra directo aquí)
-    if (!document.getElementById('romantic-fonts')) {
-      const link = document.createElement('link');
-      link.id = 'romantic-fonts';
-      link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap';
-      document.head.appendChild(link);
-    }
+    const t = setTimeout(() => setIsVisible(true), 100);
 
     // Partículas doradas
     const container = particlesRef.current;
@@ -41,10 +32,11 @@ function Letters({ onBack }) {
         `;
         container.appendChild(p);
       }
-      return () => {
-        container.innerHTML = '';
-      };
     }
+    return () => {
+      clearTimeout(t);
+      if (container) container.innerHTML = '';
+    };
   }, []);
 
   // Meses con carta larga dedicada (evita duplicar los ya incluidos abajo)

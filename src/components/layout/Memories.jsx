@@ -121,7 +121,20 @@ export default function Memories({ onNavigate, onBack }) {
           </p>
         </div>
 
-        <div className="memory-card" style={{ animationDelay: '0.3s' }} onClick={() => onNavigate('letter')}>
+        <div className="memory-card" style={{ animationDelay: '0.25s' }} onClick={() => onNavigate('videos')}>
+          <div className="memory-icon">🎬</div>
+          <p style={{ color: 'rgba(201,168,76,0.8)', fontSize: '11px', letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 8px' }}>
+            En movimiento
+          </p>
+          <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '28px', fontWeight: 400, margin: '0 0 10px', color: '#fff' }}>
+            Nuestros Videos
+          </h3>
+          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', margin: 0, lineHeight: 1.5 }}>
+            Nuestros clips favoritos guardados en un solo lugar.
+          </p>
+        </div>
+
+        <div className="memory-card" style={{ animationDelay: '0.4s' }} onClick={() => onNavigate('letter')}>
           <div className="memory-icon">💌</div>
           <p style={{ color: 'rgba(201,168,76,0.8)', fontSize: '11px', letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 8px' }}>
             Palabras

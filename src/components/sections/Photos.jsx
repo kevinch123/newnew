@@ -79,8 +79,6 @@ const GALLERY_PHOTOS = [
 ];
 
 const PHOTO_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Jost:wght@200;300;400&display=swap');
-
   @keyframes fadeUpPhoto {
     from { opacity: 0; transform: translateY(18px) rotate(var(--rot)); }
     to   { opacity: 1; transform: translateY(0)    rotate(var(--rot)); }

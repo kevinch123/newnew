@@ -198,7 +198,9 @@ const QUOTES_DATA = [
 export default function MovieQuotes({ onBack }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [key, setKey] = useState(0); // Forzar re-animación
+  const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
+  const touchStartY = useRef(null);
 
   useEffect(() => {
     if (!document.getElementById('moviequotes-css')) {
@@ -211,44 +213,123 @@ export default function MovieQuotes({ onBack }) {
 
   const handleNext = () => {
     if (currentIndex < QUOTES_DATA.length - 1) {
-      setCurrentIndex(prev => prev + 1);
-      setKey(prev => prev + 1);
+      setCurrentIndex((prev) => prev + 1);
+      setKey((prev) => prev + 1);
     }
   };
 
   const handlePrev = () => {
     if (currentIndex > 0) {
-      setCurrentIndex(prev => prev - 1);
-      setKey(prev => prev + 1);
+      setCurrentIndex((prev) => prev - 1);
+      setKey((prev) => prev + 1);
     }
+  };
+
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  // Navegación con flechas del teclado
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        if (currentIndex < QUOTES_DATA.length - 1) {
+          setCurrentIndex((prev) => prev + 1);
+          setKey((prev) => prev + 1);
+        }
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        if (currentIndex > 0) {
+          setCurrentIndex((prev) => prev - 1);
+          setKey((prev) => prev + 1);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentIndex]);
+
+  // Intento de autoplay al cambiar de frase (en móvil puede requerir toque en ▶)
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+  }, [key]);
+
+  const onTouchStart = (e) => {
+    touchStartY.current = e.touches[0].clientY;
+  };
+  const onTouchEnd = (e) => {
+    if (touchStartY.current === null) return;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    if (dy < -50) handleNext();
+    if (dy > 50) handlePrev();
+    touchStartY.current = null;
   };
 
   const currentQuote = QUOTES_DATA[currentIndex];
 
   return (
-    <div className="quote-container">
+    <div className="quote-container" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {/* Botón de regreso */}
       <BackButton onClick={onBack} style={{ position: 'absolute', top: '20px', left: '20px', zIndex: 50 }} />
-      
+
+      {/* Contador superior */}
+      <div style={{
+        position: 'absolute',
+        top: '24px',
+        right: '20px',
+        zIndex: 50,
+        padding: '6px 14px',
+        borderRadius: '999px',
+        background: 'rgba(0,0,0,0.55)',
+        border: '1px solid rgba(201,168,76,0.4)',
+        fontFamily: "'Jost', sans-serif",
+        fontSize: '12px',
+        color: '#f5e09a',
+        letterSpacing: '2px',
+        backdropFilter: 'blur(8px)',
+      }}>
+        {currentIndex + 1} / {QUOTES_DATA.length}
+      </div>
+
       {/* Fondo desenfocado dinámico */}
-      <div 
-        className="quote-bg" 
-        style={{ backgroundImage: `url(${currentQuote.image})` }} 
+      <div
+        className="quote-bg"
+        style={{ backgroundImage: `url(${currentQuote.image})` }}
       />
 
       {/* Controles laterales estilo TikTok */}
       <div className="controls">
-        <button 
-          className="nav-btn" 
-          onClick={handlePrev} 
+        <button
+          className="nav-btn"
+          onClick={handlePrev}
           disabled={currentIndex === 0}
           aria-label="Anterior"
         >
           ↑
         </button>
-        <button 
-          className="nav-btn" 
-          onClick={handleNext} 
+        <button
+          className="nav-btn"
+          onClick={toggleAudio}
+          aria-label={isPlaying ? 'Pausar audio' : 'Reproducir audio'}
+          style={{
+            borderColor: isPlaying ? '#c9a84c' : 'rgba(255,255,255,0.35)',
+            background: isPlaying ? 'rgba(201,168,76,0.28)' : 'rgba(255,255,255,0.12)',
+            fontSize: '18px',
+          }}
+        >
+          {isPlaying ? '⏸' : '▶'}
+        </button>
+        <button
+          className="nav-btn"
+          onClick={handleNext}
           disabled={currentIndex === QUOTES_DATA.length - 1}
           aria-label="Siguiente"
         >
@@ -257,35 +338,48 @@ export default function MovieQuotes({ onBack }) {
       </div>
 
       {/* Tarjeta Principal */}
-      <div 
-        key={key} 
+      <div
+        key={key}
         className="quote-card"
         style={{ backgroundImage: `url(${currentQuote.image})` }}
+        onClick={toggleAudio}
       >
         <div className="quote-overlay">
           <p className="quote-text">{currentQuote.quote}</p>
           <div className="quote-author">
             🎬 {currentQuote.character} ({currentQuote.movie})
-            
-            {/* Animación de audio (indicador visual) */}
-            <div className="audio-indicator">
-              <div className="audio-bar"></div>
-              <div className="audio-bar"></div>
-              <div className="audio-bar"></div>
-            </div>
+
+            {isPlaying && (
+              <div className="audio-indicator">
+                <div className="audio-bar"></div>
+                <div className="audio-bar"></div>
+                <div className="audio-bar"></div>
+              </div>
+            )}
           </div>
+          {!isPlaying && (
+            <p style={{
+              margin: '10px 0 0',
+              fontFamily: "'Jost', sans-serif",
+              fontSize: '11px',
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              color: 'rgba(245,224,154,0.8)',
+            }}>
+              Toca para reproducir audio ▶
+            </p>
+          )}
         </div>
       </div>
 
-      {/* 
-        Elemento de Audio
-      */}
-      <audio 
+      {/* Elemento de Audio */}
+      <audio
         key={`audio-${key}`}
         ref={audioRef}
         src={currentQuote.audio}
-        autoPlay
         loop={false}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
         onEnded={handleNext}
       />
     </div>

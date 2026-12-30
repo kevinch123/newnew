@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import BackButton from '../ui/BackButton';
 
 const WELCOME_CSS = `
   @keyframes fadeIn {
@@ -58,11 +59,13 @@ const WELCOME_CSS = `
     letter-spacing: 2px;
   }
 
-  /* La carta abierta */
+  /* La carta abierta (papel crema sin depender de texturas externas) */
   .letter-container {
-    background: url('https://www.transparenttextures.com/patterns/cream-paper.png'), #fffdf5;
+    background: radial-gradient(circle at 20% 10%, #fffef8 0%, #f9f2e1 55%, #f3e8ce 100%);
     max-width: 500px;
     width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
     padding: 40px 30px;
     border-radius: 12px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -148,7 +151,7 @@ const BG_STARS = [
   { left: '14%', delay: '2.8s', duration: '5.2s', size: '28px' },
 ];
 
-export default function WelcomeLetter({ onComplete }) {
+export default function WelcomeLetter({ onComplete, onBack }) {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -166,6 +169,9 @@ export default function WelcomeLetter({ onComplete }) {
 
   return (
     <div className="welcome-overlay">
+      {onBack && (
+        <BackButton onClick={onBack} style={{ position: 'fixed', top: '20px', left: '20px', zIndex: 10000 }} />
+      )}
       {/* Decoración de fondo */}
       <div className="hearts-bg">
         {BG_STARS.map((star, i) => (

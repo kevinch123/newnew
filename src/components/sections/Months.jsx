@@ -105,7 +105,7 @@ const MONTHS_CSS = `
   }
 `;
 
-export default function Months({ onBack, onNavigate }) {
+export default function Months({ onBack, onNavigate, onReplayTour }) {
   const [selectedMonth, setSelectedMonth] = useState(null);
   const [hearts, setHearts] = useState([]);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -237,9 +237,30 @@ export default function Months({ onBack, onNavigate }) {
           Para nuestro próximo mes
         </p>
 
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', maxWidth: '500px', margin: '0 auto' }}>
+        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', maxWidth: '500px', margin: '0 auto 18px' }}>
           Un espacio para recordar y celebrar cada paso de nuestro camino juntos.
         </p>
+
+        {onReplayTour && (
+          <button
+            onClick={onReplayTour}
+            style={{
+              padding: '9px 20px',
+              background: 'rgba(201,168,76,0.1)',
+              border: '1px solid rgba(201,168,76,0.38)',
+              borderRadius: '999px',
+              color: '#f5e09a',
+              fontFamily: "'Jost', sans-serif",
+              fontSize: '11px',
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
+            ✨ Repetir recorrido (Mes 7 → 9)
+          </button>
+        )}
       </div>
 
       <div style={{
@@ -320,6 +341,33 @@ export default function Months({ onBack, onNavigate }) {
             }}>
               {selectedMonth.message}
             </p>
+
+            {selectedMonth.num === 6 && onNavigate && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>
+                <button
+                  onClick={() => {
+                    closeModal();
+                    onNavigate('welcome');
+                  }}
+                  style={{
+                    padding: '12px 24px',
+                    background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: '#1a080d',
+                    border: 'none',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 15px rgba(201,168,76,0.3)',
+                  }}
+                >
+                  💌 Abrir Sobre de Bienvenida (Mes 6)
+                </button>
+              </div>
+            )}
 
             {selectedMonth.num === 7 && onNavigate && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>

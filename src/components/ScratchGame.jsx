@@ -109,19 +109,17 @@ export default function ScratchGame({ onComplete, onNext }) {
     if (!canvas || !container) return;
     if (!force && (hasStartedRef.current || isRevealedRef.current)) return;
 
-    const rect = container.getBoundingClientRect();
+    const width = container.offsetWidth || container.getBoundingClientRect().width;
+    const height = container.offsetHeight || container.getBoundingClientRect().height;
     const dpr = window.devicePixelRatio || 1;
 
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
+    canvas.width = Math.max(1, Math.round(width * dpr));
+    canvas.height = Math.max(1, Math.round(height * dpr));
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
 
     const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    const width = rect.width;
-    const height = rect.height;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Fondo dorado metálico
     const grad = ctx.createLinearGradient(0, 0, width, height);
@@ -249,30 +247,32 @@ export default function ScratchGame({ onComplete, onNext }) {
     }
   }, [triggerReveal]);
 
-  // Coordenadas de toque / mouse relativas al canvas
-  const getCoordinates = (e) => {
+  // Coordenadas de toque / puntero / mouse relativas al canvas
+  const getCoordinates = useCallback((e) => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+    const clientX = touch ? touch.clientX : e.clientX;
+    const clientY = touch ? touch.clientY : e.clientY;
+    if (typeof clientX !== 'number' || typeof clientY !== 'number') return null;
     return {
       x: clientX - rect.left,
       y: clientY - rect.top
     };
-  };
+  }, []);
 
-  // Raspar en el canvas
-  const scratch = (coords) => {
+  // Raspar en el canvas (usa setTransform para NO duplicar dpr en celulares con pantalla Retina/2x/3x)
+  const scratch = useCallback((coords) => {
     const canvas = canvasRef.current;
     if (!canvas || !coords) return;
     const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
 
     ctx.save();
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.lineWidth = 50;
+    ctx.lineWidth = 54;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
@@ -282,7 +282,7 @@ export default function ScratchGame({ onComplete, onNext }) {
       ctx.lineTo(coords.x, coords.y);
       ctx.stroke();
     } else {
-      ctx.arc(coords.x, coords.y, 25, 0, Math.PI * 2);
+      ctx.arc(coords.x, coords.y, 27, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -290,31 +290,55 @@ export default function ScratchGame({ onComplete, onNext }) {
     lastPoint.current = coords;
 
     scratchCount.current += 1;
-    if (scratchCount.current % 12 === 0) {
+    if (scratchCount.current % 10 === 0) {
       calculateScratchPercent();
     }
-  };
+  }, [calculateScratchPercent]);
 
-  const handleStart = (e) => {
-    if (isRevealed) return;
+  const handleStart = useCallback((e) => {
+    if (isRevealedRef.current) return;
+    if (e.cancelable) e.preventDefault();
     isDrawing.current = true;
     hasStartedRef.current = true;
     setHasStartedScratching(true);
     const coords = getCoordinates(e);
     scratch(coords);
-  };
+  }, [getCoordinates, scratch]);
 
-  const handleMove = (e) => {
-    if (!isDrawing.current || isRevealed) return;
+  const handleMove = useCallback((e) => {
+    if (!isDrawing.current || isRevealedRef.current) return;
+    if (e.cancelable) e.preventDefault();
     const coords = getCoordinates(e);
     scratch(coords);
-  };
+  }, [getCoordinates, scratch]);
 
-  const handleEnd = () => {
+  const handleEnd = useCallback(() => {
+    if (!isDrawing.current) return;
     isDrawing.current = false;
     lastPoint.current = null;
     calculateScratchPercent();
-  };
+  }, [calculateScratchPercent]);
+
+  // Listeners táctiles no pasivos para que iOS/Android no bloqueen el raspado con el scroll
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onTouchStart = (e) => handleStart(e);
+    const onTouchMove = (e) => handleMove(e);
+    const onTouchEnd = () => handleEnd();
+
+    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    canvas.addEventListener('touchmove', onTouchMove, { passive: false });
+    canvas.addEventListener('touchend', onTouchEnd);
+    canvas.addEventListener('touchcancel', onTouchEnd);
+
+    return () => {
+      canvas.removeEventListener('touchstart', onTouchStart);
+      canvas.removeEventListener('touchmove', onTouchMove);
+      canvas.removeEventListener('touchend', onTouchEnd);
+      canvas.removeEventListener('touchcancel', onTouchEnd);
+    };
+  }, [handleStart, handleMove, handleEnd]);
 
   return (
     <div style={{
@@ -620,15 +644,14 @@ export default function ScratchGame({ onComplete, onNext }) {
           onMouseMove={handleMove}
           onMouseUp={handleEnd}
           onMouseLeave={handleEnd}
-          onTouchStart={handleStart}
-          onTouchMove={handleMove}
-          onTouchEnd={handleEnd}
           style={{
             position: 'absolute',
             inset: 0,
             zIndex: 10,
             cursor: isRevealed ? 'default' : 'grab',
             touchAction: 'none',
+            WebkitUserSelect: 'none',
+            userSelect: 'none',
             opacity: isRevealed ? 0 : 1,
             pointerEvents: isRevealed ? 'none' : 'auto',
             transition: 'opacity 0.7s ease',

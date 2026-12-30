@@ -301,25 +301,47 @@ export default function PuzzleGame({ onComplete, onNext, onOpenLetter, nextLabel
           </button>
         ) : <div />}
 
-        {/* Botón de saltar */}
-        <button
-          onClick={onComplete}
-          style={{
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid rgba(201,168,76,0.3)',
-            borderRadius: '999px',
-            padding: '6px 14px',
-            color: 'rgba(201,168,76,0.8)',
-            fontSize: '11px',
-            letterSpacing: '1px',
-            textTransform: 'uppercase',
-            cursor: 'pointer',
-            backdropFilter: 'blur(8px)',
-            transition: 'all 0.25s ease',
-          }}
-        >
-          Entrar directo ✕
-        </button>
+        {/* Botones de saltar */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {onNext && (
+            <button
+              onClick={onNext}
+              style={{
+                background: 'rgba(201,168,76,0.12)',
+                border: '1px solid rgba(201,168,76,0.38)',
+                borderRadius: '999px',
+                padding: '6px 14px',
+                color: '#f5e09a',
+                fontSize: '11px',
+                letterSpacing: '1px',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                backdropFilter: 'blur(8px)',
+                transition: 'all 0.25s ease',
+              }}
+            >
+              Saltar al Mes 8 →
+            </button>
+          )}
+          <button
+            onClick={onComplete}
+            style={{
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(201,168,76,0.3)',
+              borderRadius: '999px',
+              padding: '6px 14px',
+              color: 'rgba(201,168,76,0.8)',
+              fontSize: '11px',
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              backdropFilter: 'blur(8px)',
+              transition: 'all 0.25s ease',
+            }}
+          >
+            Entrar directo ✕
+          </button>
+        </div>
       </div>
 
       {/* Header */}
@@ -545,6 +567,27 @@ export default function PuzzleGame({ onComplete, onNext, onOpenLetter, nextLabel
             title="Volver a mezclar"
           >
             🔄 Mezclar
+          </button>
+
+          {/* Botón resolver / saltar foto */}
+          <button
+            onClick={() => {
+              setTiles(Array.from({ length: 9 }, (_, i) => i));
+              handleLevelVictory();
+            }}
+            style={{
+              background: 'rgba(201,168,76,0.1)',
+              border: '1px solid rgba(201,168,76,0.35)',
+              borderRadius: '999px',
+              padding: '6px 14px',
+              color: '#f5e09a',
+              fontSize: '12px',
+              cursor: 'pointer',
+              backdropFilter: 'blur(8px)',
+            }}
+            title="Saltar foto actual"
+          >
+            ⏭ Skip
           </button>
         </div>
       )}

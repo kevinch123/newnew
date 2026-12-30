@@ -383,29 +383,55 @@ export default function ScratchGame({ onComplete, onNext }) {
         </div>
       ))}
 
-      {/* Botón superior de saltar */}
-      <button
-        onClick={onComplete}
-        style={{
-          position: 'absolute',
-          top: '20px',
-          right: '20px',
-          background: 'rgba(255,255,255,0.06)',
-          border: '1px solid rgba(201,168,76,0.3)',
-          borderRadius: '999px',
-          padding: '6px 14px',
-          color: 'rgba(201,168,76,0.8)',
-          fontSize: '11px',
-          letterSpacing: '1px',
-          textTransform: 'uppercase',
-          cursor: 'pointer',
-          zIndex: 10,
-          backdropFilter: 'blur(8px)',
-          transition: 'all 0.25s ease',
-        }}
-      >
-        Entrar directo ✕
-      </button>
+      {/* Botones superiores */}
+      <div style={{
+        position: 'absolute',
+        top: '20px',
+        right: '20px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        zIndex: 10,
+      }}>
+        {onNext && (
+          <button
+            onClick={onNext}
+            style={{
+              background: 'rgba(201,168,76,0.12)',
+              border: '1px solid rgba(201,168,76,0.38)',
+              borderRadius: '999px',
+              padding: '6px 14px',
+              color: '#f5e09a',
+              fontSize: '11px',
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              backdropFilter: 'blur(8px)',
+              transition: 'all 0.25s ease',
+            }}
+          >
+            Saltar →
+          </button>
+        )}
+        <button
+          onClick={onComplete}
+          style={{
+            background: 'rgba(255,255,255,0.06)',
+            border: '1px solid rgba(201,168,76,0.3)',
+            borderRadius: '999px',
+            padding: '6px 14px',
+            color: 'rgba(201,168,76,0.8)',
+            fontSize: '11px',
+            letterSpacing: '1px',
+            textTransform: 'uppercase',
+            cursor: 'pointer',
+            backdropFilter: 'blur(8px)',
+            transition: 'all 0.25s ease',
+          }}
+        >
+          Entrar directo ✕
+        </button>
+      </div>
 
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: '20px', position: 'relative', zIndex: 5, maxWidth: '440px' }}>

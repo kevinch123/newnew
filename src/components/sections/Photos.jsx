@@ -3,38 +3,86 @@ import BackButton from '../ui/BackButton';
 import { PHOTOS } from '../../data/media';
 
 // ============================================================
-// Rotaciones alternas para que se vean como fotos reales
-// tiradas sobre una mesa — cada una ligeramente diferente
+// Rotaciones alternas para el efecto de fotos polaroid
 // ============================================================
 const ROTACIONES = [-2, 1.5, -1, 2.5, -1.8, 1, -2.5, 1.2, -0.8, 2, -1.5, 0.8, -2, 1.8, -1.2];
 
-const photos = [
-  { image: PHOTOS.inicioCarroGraciosa,      text: 'Tú y Yo ❤️' },
-  { image: PHOTOS.inicioMiradasOjos,        text: 'Nuestro día ✨' },
-  { image: PHOTOS.inicioBuzoMorado,         text: 'Momentos felices 🌸' },
-  { image: PHOTOS.inicioCollageImportante,  text: 'Recuerdos inolvidables 🌟' },
-  { image: PHOTOS.campoSelfieBesito,        text: 'Aventuras juntos 🚀' },
-  { image: PHOTOS.campoSonriendoCerca,      text: 'Risas compartidas 😂' },
-  { image: PHOTOS.campoAcostados,           text: 'Nuestro amor 💕' },
-  { image: PHOTOS.campoAbrazadosSombra,     text: 'Momentos especiales 🕊️' },
-  { image: PHOTOS.campoJuntosPasto,         text: 'Viajes inolvidables 🌍' },
-  { image: PHOTOS.campoChaquetaCafe,        text: 'Juntos siempre 👫' },
-  { image: PHOTOS.inicioBlancoNegro,        text: 'Celebraciones memorables 🎉' },
-  { image: PHOTOS.campoBesoMejilla,         text: 'Nuestros sueños 💭' },
-  { image: PHOTOS.detalleJuntosCampo,       text: 'Risas y sonrisas 😄' },
-  { image: PHOTOS.inicioTardeVerde,         text: 'Amor verdadero ❤️' },
-  { image: PHOTOS.inicioTardeCalida,        text: 'Nuestro camino juntos 🚶‍♂️🚶‍♀️' },
+const CATEGORIES = [
+  { key: 'todas',    label: 'Todas' },
+  { key: 'inicio',   label: 'Inicio' },
+  { key: 'campo',    label: 'Día de campo' },
+  { key: 'gala',     label: 'Gala' },
+  { key: 'escapada', label: 'Escapada' },
+  { key: 'dic',      label: 'Diciembre' },
 ];
 
-// ============================================================
-// CSS global — animaciones y estilos que no se pueden
-// escribir en style={{}} de React
-// ============================================================
+// Álbum completo — todas las fotos organizadas en src/data/media.js
+const GALLERY_PHOTOS = [
+  // ── Inicio ──
+  { image: PHOTOS.inicioCarroGraciosa,     text: 'Tú y yo ❤️',               category: 'inicio' },
+  { image: PHOTOS.inicioMiradasOjos,       text: 'Nuestras miradas ✨',       category: 'inicio' },
+  { image: PHOTOS.detalleOjosRecorte,      text: 'Esos ojitos 👀',           category: 'inicio' },
+  { image: PHOTOS.inicioBuzoMorado,        text: 'Primeras fotos 🌸',        category: 'inicio' },
+  { image: PHOTOS.inicioCollageImportante, text: 'Eres importante 💗',       category: 'inicio' },
+  { image: PHOTOS.inicioBlancoNegro,       text: 'Mi paz contigo 🖤',        category: 'inicio' },
+  { image: PHOTOS.inicioTardeVerde,        text: 'Tarde bonita 🌿',          category: 'inicio' },
+  { image: PHOTOS.inicioTardeCalida,       text: 'Ratos tranquilos ✨',       category: 'inicio' },
+
+  // ── Día de campo ──
+  { image: PHOTOS.campoSelfieBesito,       text: 'Aventuras juntos 💋',      category: 'campo' },
+  { image: PHOTOS.campoSonriendoCerca,     text: 'Risas compartidas 😄',     category: 'campo' },
+  { image: PHOTOS.campoAcostados,          text: 'Nuestro día 🌿',           category: 'campo' },
+  { image: PHOTOS.campoAbrazadosSombra,    text: 'Momentos especiales 💕',   category: 'campo' },
+  { image: PHOTOS.campoJuntosPasto,        text: 'Juntos siempre ☀️',        category: 'campo' },
+  { image: PHOTOS.campoChaquetaCafe,       text: 'Mi persona favorita 🤍',   category: 'campo' },
+  { image: PHOTOS.campoBesoMejilla,        text: 'Un besito más 😘',         category: 'campo' },
+  { image: PHOTOS.detalleJuntosCampo,      text: 'Sonrisas del día 😊',      category: 'campo' },
+
+  // ── Gala / noche especial ──
+  { image: PHOTOS.galaSelfieJuntos,        text: 'Noche especial ✨',         category: 'gala' },
+  { image: PHOTOS.galaCorbatinMenta,       text: 'Qué guapos 💫',            category: 'gala' },
+  { image: PHOTOS.galaSonriendo,           text: 'Mi pareja favorita 🌹',    category: 'gala' },
+  { image: PHOTOS.galaAbrazados,           text: 'Para recordar 💖',         category: 'gala' },
+
+  // ── Escapada (glamping, carro, mirador, brindis) ──
+  { image: PHOTOS.escapadaGlampingEspejo1, text: 'Nuestra escapada 🏡',      category: 'escapada' },
+  { image: PHOTOS.escapadaGlampingEspejo2, text: 'Solo tú y yo ✨',           category: 'escapada' },
+  { image: PHOTOS.escapadaGlampingEspejo3, text: 'Qué buen día 🌙',          category: 'escapada' },
+  { image: PHOTOS.escapadaAtardecer1,      text: 'Atardecer contigo 🌅',     category: 'escapada' },
+  { image: PHOTOS.escapadaAtardecer2,      text: 'Noche de calma 💫',        category: 'escapada' },
+  { image: PHOTOS.escapadaBrindis,         text: 'Por nosotros 🥂',          category: 'escapada' },
+  { image: PHOTOS.escapadaCarroBeso,       text: 'Besito en camino 💋',      category: 'escapada' },
+  { image: PHOTOS.escapadaCarroSonrisa,    text: 'Tu sonrisa 😍',            category: 'escapada' },
+  { image: PHOTOS.escapadaCarroSelfie,     text: 'Viajando juntos 🚗',       category: 'escapada' },
+  { image: PHOTOS.escapadaMiradorBeso1,    text: 'Nuestro mirador 🌄',       category: 'escapada' },
+  { image: PHOTOS.escapadaMiradorBeso2,    text: 'Amor de mi vida ❤️',       category: 'escapada' },
+  { image: PHOTOS.escapadaMiradorAbrazo,   text: 'Mi equipo siempre 🤗',     category: 'escapada' },
+
+  // ── Diciembre (luces, cumpleaños y postal) ──
+  { image: PHOTOS.dicNavidadLuces1,        text: 'Luces de diciembre ✨',     category: 'dic' },
+  { image: PHOTOS.dicNavidadLuces2,        text: 'Paseo nocturno 🌟',        category: 'dic' },
+  { image: PHOTOS.dicNavidadOso1,          text: 'Noche mágica 🎄',          category: 'dic' },
+  { image: PHOTOS.dicNavidadOso2,          text: 'Brillando juntos 💫',      category: 'dic' },
+  { image: PHOTOS.dicNavidadTunel,         text: 'Túnel de luces 💙',        category: 'dic' },
+  { image: PHOTOS.dicNavidadArco1,         text: 'Bajo los arcos ✨',         category: 'dic' },
+  { image: PHOTOS.dicNavidadArco2,         text: 'Contigo todo brilla 🌟',   category: 'dic' },
+  { image: PHOTOS.dicNavidadArcoBeso,      text: 'Mi princesa 😘',           category: 'dic' },
+  { image: PHOTOS.dicNavidadArbolArriba,   text: 'Diciembre contigo 🎁',     category: 'dic' },
+  { image: PHOTOS.dicNavidadArbol1,        text: 'Nuestro árbol 🎄',         category: 'dic' },
+  { image: PHOTOS.dicNavidadArbol2,        text: 'Felices juntos ❤️',        category: 'dic' },
+  { image: PHOTOS.dicAbrazados,            text: 'Abrazaditos 🤗',           category: 'dic' },
+  { image: PHOTOS.dicNavidadSonrisas,      text: 'Tu sonrisa bonita 😊',     category: 'dic' },
+  { image: PHOTOS.dicCumple1,              text: 'Mi cumple contigo 🎂',     category: 'dic' },
+  { image: PHOTOS.dicCumple2,              text: 'Gracias por estar 🎉',     category: 'dic' },
+  { image: PHOTOS.dicCumple3,              text: 'Qué gran noche 💙',        category: 'dic' },
+  { image: PHOTOS.dicPostalNavidad,        text: 'Feliz Navidad ❤️',         category: 'dic' },
+];
+
 const PHOTO_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Jost:wght@200;300&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Jost:wght@200;300;400&display=swap');
 
   @keyframes fadeUpPhoto {
-    from { opacity: 0; transform: translateY(20px) rotate(var(--rot)); }
+    from { opacity: 0; transform: translateY(18px) rotate(var(--rot)); }
     to   { opacity: 1; transform: translateY(0)    rotate(var(--rot)); }
   }
   @keyframes riseGold {
@@ -51,8 +99,8 @@ const PHOTO_STYLES = `
     box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.3);
     transform: rotate(var(--rot));
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: default;
-    animation: fadeUpPhoto 0.6s var(--delay) ease both;
+    cursor: zoom-in;
+    animation: fadeUpPhoto 0.55s var(--delay) ease both;
     position: relative;
   }
   .polaroid:hover {
@@ -77,7 +125,6 @@ const PHOTO_STYLES = `
     letter-spacing: 0.3px;
   }
 
-  /* Cinta washi dorada encima de cada polaroid */
   .washi {
     position: absolute;
     top: -10px; left: 50%; transform: translateX(-50%) rotate(-1deg);
@@ -85,6 +132,7 @@ const PHOTO_STYLES = `
     background: linear-gradient(135deg, rgba(201,168,76,0.55), rgba(240,208,128,0.45));
     border-radius: 1px;
     pointer-events: none;
+    z-index: 2;
   }
 
   .p-gold {
@@ -98,10 +146,15 @@ const PHOTO_STYLES = `
 
 export default function Photos({ onBack }) {
   const [isVisible, setIsVisible] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('todas');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const particlesRef = useRef(null);
 
+  const visiblePhotos = activeCategory === 'todas'
+    ? GALLERY_PHOTOS
+    : GALLERY_PHOTOS.filter((p) => p.category === activeCategory);
+
   useEffect(() => {
-    // Inyectar estilos
     if (!document.getElementById('photo-styles')) {
       const s = document.createElement('style');
       s.id = 'photo-styles';
@@ -109,9 +162,8 @@ export default function Photos({ onBack }) {
       document.head.appendChild(s);
     }
 
-    setTimeout(() => setIsVisible(true), 80);
+    const t = setTimeout(() => setIsVisible(true), 80);
 
-    // Partículas doradas de fondo
     const container = particlesRef.current;
     if (container) {
       container.innerHTML = '';
@@ -128,11 +180,35 @@ export default function Photos({ onBack }) {
         `;
         container.appendChild(p);
       }
-      return () => {
-        container.innerHTML = '';
-      };
     }
+    return () => {
+      clearTimeout(t);
+      if (container) container.innerHTML = '';
+    };
   }, []);
+
+  // Controles de teclado en el visor ampliado
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev + 1) % visiblePhotos.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev - 1 + visiblePhotos.length) % visiblePhotos.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex, visiblePhotos.length]);
+
+  const handleCategoryChange = (key) => {
+    setActiveCategory(key);
+    setLightboxIndex(null);
+  };
+
+  const currentLightboxPhoto = lightboxIndex !== null ? visiblePhotos[lightboxIndex] : null;
 
   return (
     <div style={{
@@ -142,8 +218,7 @@ export default function Photos({ onBack }) {
       overflowX: 'hidden',
       paddingBottom: '80px',
     }}>
-
-      {/* Fondo con gradientes radiales — igual que el resto de la app */}
+      {/* Fondo */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `
@@ -161,13 +236,13 @@ export default function Photos({ onBack }) {
       {/* Partículas */}
       <div ref={particlesRef} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }} />
 
-      {/* ── BOTÓN VOLVER ── */}
+      {/* Botón volver */}
       <BackButton onClick={onBack} style={{ position: 'fixed', top: '16px', left: '16px' }} />
 
-      {/* ── HEADER ── */}
+      {/* Header */}
       <div style={{
         textAlign: 'center',
-        padding: '72px 20px 48px',
+        padding: '72px 20px 28px',
         position: 'relative', zIndex: 2,
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(16px)',
@@ -176,9 +251,9 @@ export default function Photos({ onBack }) {
         <p style={{
           fontFamily: "'Jost', sans-serif",
           fontSize: '11px', letterSpacing: '6px', textTransform: 'uppercase',
-          color: 'rgba(201,168,76,0.5)', marginBottom: '10px',
+          color: 'rgba(201,168,76,0.55)', marginBottom: '10px',
         }}>
-          ✦ &nbsp; nuestros recuerdos &nbsp; ✦
+          ✦ &nbsp; {GALLERY_PHOTOS.length} recuerdos guardados &nbsp; ✦
         </p>
         <h1 style={{
           fontFamily: "'Cormorant Garamond', serif",
@@ -186,54 +261,85 @@ export default function Photos({ onBack }) {
           fontWeight: 300, fontStyle: 'italic',
           background: 'linear-gradient(135deg, #c9a84c, #f5e09a 45%, #c9a84c)',
           WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-          margin: 0,
+          margin: '0 0 22px',
         }}>
           Momentos contigo 📸
         </h1>
+
+        {/* Filtros por momento */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: '8px',
+          maxWidth: '720px',
+          margin: '0 auto',
+        }}>
+          {CATEGORIES.map((cat) => {
+            const count = cat.key === 'todas'
+              ? GALLERY_PHOTOS.length
+              : GALLERY_PHOTOS.filter((p) => p.category === cat.key).length;
+            const isActive = activeCategory === cat.key;
+            return (
+              <button
+                key={cat.key}
+                onClick={() => handleCategoryChange(cat.key)}
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  border: isActive ? '1px solid #f5e09a' : '1px solid rgba(201,168,76,0.28)',
+                  background: isActive ? 'rgba(201,168,76,0.2)' : 'rgba(255,255,255,0.03)',
+                  color: isActive ? '#f5e09a' : 'rgba(255,255,255,0.65)',
+                  fontFamily: "'Jost', sans-serif",
+                  fontSize: '12px',
+                  letterSpacing: '0.5px',
+                  cursor: 'pointer',
+                  transition: 'all 0.25s ease',
+                }}
+              >
+                {cat.label} ({count})
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* ── GALERÍA POLAROID ── */}
+      {/* Galería polaroid */}
       <div style={{
         position: 'relative', zIndex: 2,
-        maxWidth: '1100px', margin: '0 auto',
+        maxWidth: '1100px', margin: '18px auto 0',
         padding: '0 20px',
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-        gap: '40px 28px',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+        gap: '38px 26px',
       }}>
-        {photos.map((photo, index) => (
+        {visiblePhotos.map((photo, index) => (
           <div
-            key={index}
-            style={{
-              position: 'relative',
-              opacity: isVisible ? 1 : 0,
-              transition: `opacity 0.5s ${index * 60}ms ease`,
-            }}
+            key={`${activeCategory}-${index}`}
+            style={{ position: 'relative' }}
           >
-            {/* Cinta washi dorada */}
             <div className="washi" />
-
-            {/* Polaroid */}
             <div
               className="polaroid"
+              onClick={() => setLightboxIndex(index)}
               style={{
-                '--rot': `${ROTACIONES[index]}deg`,
-                '--delay': `${index * 60}ms`,
+                '--rot': `${ROTACIONES[index % ROTACIONES.length]}deg`,
+                '--delay': `${Math.min(index * 28, 420)}ms`,
               }}
             >
-              <img src={photo.image} alt={photo.text} />
+              <img src={photo.image} alt={photo.text} loading="lazy" />
               <p className="caption">{photo.text}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* ── MENSAJE FINAL ── */}
+      {/* Mensaje final */}
       <div style={{
         textAlign: 'center', marginTop: '64px',
         position: 'relative', zIndex: 2,
         opacity: isVisible ? 1 : 0,
-        transition: 'opacity 1.2s 0.8s ease',
+        transition: 'opacity 1.2s 0.4s ease',
       }}>
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: '12px',
@@ -253,6 +359,108 @@ export default function Photos({ onBack }) {
         </p>
       </div>
 
+      {/* Visor ampliado (Lightbox) */}
+      {currentLightboxPhoto && (
+        <div
+          onClick={() => setLightboxIndex(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(8,3,6,0.94)',
+            backdropFilter: 'blur(10px)',
+            zIndex: 80,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+          }}
+        >
+          <button
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Cerrar foto"
+            style={{
+              position: 'fixed',
+              top: '18px',
+              right: '18px',
+              width: '38px',
+              height: '38px',
+              borderRadius: '50%',
+              border: '1px solid rgba(201,168,76,0.45)',
+              background: 'rgba(15,6,8,0.8)',
+              color: '#f5e09a',
+              fontSize: '18px',
+              cursor: 'pointer',
+            }}
+          >
+            ✕
+          </button>
+
+          <img
+            src={currentLightboxPhoto.image}
+            alt={currentLightboxPhoto.text}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: 'min(92vw, 520px)',
+              maxHeight: '72vh',
+              borderRadius: '14px',
+              border: '1.5px solid rgba(245,224,154,0.55)',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.85)',
+              objectFit: 'contain',
+            }}
+          />
+
+          <p style={{
+            fontFamily: "'Caveat', cursive",
+            fontSize: '24px',
+            color: '#f5e09a',
+            margin: '14px 0 12px',
+          }}>
+            {currentLightboxPhoto.text}
+          </p>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
+          >
+            <button
+              onClick={() => setLightboxIndex((prev) => (prev - 1 + visiblePhotos.length) % visiblePhotos.length)}
+              aria-label="Foto anterior"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '50%',
+                border: '1px solid rgba(201,168,76,0.4)',
+                background: 'rgba(255,255,255,0.06)',
+                color: '#f5e09a',
+                fontSize: '18px',
+                cursor: 'pointer',
+              }}
+            >
+              ‹
+            </button>
+            <span style={{ fontFamily: "'Jost', sans-serif", fontSize: '12px', color: 'rgba(255,255,255,0.6)', letterSpacing: '2px' }}>
+              {lightboxIndex + 1} / {visiblePhotos.length}
+            </span>
+            <button
+              onClick={() => setLightboxIndex((prev) => (prev + 1) % visiblePhotos.length)}
+              aria-label="Siguiente foto"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '50%',
+                border: '1px solid rgba(201,168,76,0.4)',
+                background: 'rgba(255,255,255,0.06)',
+                color: '#f5e09a',
+                fontSize: '18px',
+                cursor: 'pointer',
+              }}
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

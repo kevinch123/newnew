@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original unoptimized uploads and raw notes (keep local only)
+src/assets/data/Infor/

@@ -28,6 +28,7 @@ function MusicPlayer() {
      * Lo usamos para saber qué línea de letra mostrar
      */
     const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(0);
 
     /**
      * currentLineIndex: Índice de la línea actual de la letra
@@ -150,6 +151,9 @@ function MusicPlayer() {
         if (audioRef.current) {
             const time = audioRef.current.currentTime; // Tiempo actual en segundos
             setCurrentTime(time);
+            if (audioRef.current.duration) {
+                setDuration(audioRef.current.duration);
+            }
 
             // Buscar la línea correcta de la letra
             // Recorremos la letra de atrás hacia adelante
@@ -186,19 +190,6 @@ function MusicPlayer() {
      * 2. Cada vez que el tiempo cambia, ejecuta handleTimeUpdate
      * 3. Cuando el componente se desmonta, limpia el listener
      */
-    useEffect(() => {
-        const audio = audioRef.current;
-        if (audio) {
-            // Agregar el listener
-            audio.addEventListener('timeupdate', handleTimeUpdate);
-
-            // Función de limpieza (se ejecuta cuando el componente se destruye)
-            return () => {
-                audio.removeEventListener('timeupdate', handleTimeUpdate);
-            };
-        }
-    }, []); // [] significa: ejecutar solo una vez al montar
-
     // Efecto para el autoscroll de la letra
     useEffect(() => {
         if (currentLineIndex >= 0 && lyricsContainerRef.current) {
@@ -279,8 +270,8 @@ function MusicPlayer() {
                             <div
                                 className="bg-gradient-to-r from-pink-400 to-rose-500 h-full transition-all duration-300 rounded-full shadow-lg shadow-pink-500/50"
                                 style={{
-                                    width: audioRef.current
-                                        ? `${(currentTime / audioRef.current.duration) * 100}%`
+                                    width: duration > 0
+                                        ? `${(currentTime / duration) * 100}%`
                                         : '0%'
                                 }}
                             />
@@ -289,8 +280,8 @@ function MusicPlayer() {
                         <div className="flex justify-between text-sm text-pink-200 mt-2">
                             <span>{formatTime(currentTime)}</span>
                             <span>
-                                {audioRef.current && audioRef.current.duration
-                                    ? formatTime(audioRef.current.duration)
+                                {duration > 0
+                                    ? formatTime(duration)
                                     : '00:00'}
                             </span>
                         </div>
@@ -323,6 +314,8 @@ function MusicPlayer() {
                     <audio
                         ref={audioRef}
                         src={songFile}
+                        onTimeUpdate={handleTimeUpdate}
+                        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
                         onEnded={() => setIsPlaying(false)}
                     />
 

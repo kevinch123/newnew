@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import BackButton from './ui/BackButton';
 
 const JOURNEY_CSS = `
@@ -180,7 +180,7 @@ export default function Journey({ onNavigate, onBack }) {
       <div style={{ position: 'relative', maxWidth: '800px', margin: '0 auto', padding: '20px 0' }}>
         <div className="timeline-line" />
 
-        {STOPS.map((stop, i) => (
+        {STOPS.map((stop) => (
           <div key={stop.id} className="timeline-item">
             <div className="timeline-connector" />
             <div className="timeline-node">

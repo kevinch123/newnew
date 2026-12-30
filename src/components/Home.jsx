@@ -168,6 +168,7 @@ function Home({ onNavigate }) {
     }
     const ref = particlesRef.current;
     if (ref) {
+      ref.innerHTML = '';
       for (let i = 0; i < 28; i++) {
         const p   = document.createElement('div');
         p.className = 'home-particle';
@@ -181,6 +182,7 @@ function Home({ onNavigate }) {
         `;
         ref.appendChild(p);
       }
+      return () => { ref.innerHTML = ''; };
     }
   }, []);
 
@@ -411,14 +413,6 @@ function Home({ onNavigate }) {
         ))}
       </div>
 
-      {/* Subtítulo de la carta activa */}
-      <p style={{
-        fontFamily:"'Cormorant Garamond',serif", fontStyle:'italic', fontWeight:300,
-        fontSize:'13px', color:'rgba(201,168,76,0.4)',
-        letterSpacing:'3px', textTransform:'uppercase',
-        margin:0, position:'relative', zIndex:10, flexShrink:0,
-        transition:'opacity 0.3s ease',
-      }}>{card.sub}</p>
 
       {/* Hint swipe mobile */}
       {mobile && (

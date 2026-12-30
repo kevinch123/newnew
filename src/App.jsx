@@ -23,13 +23,28 @@ import MovieQuotes from './components/MovieQuotes';
 import WelcomeLetter from './components/WelcomeLetter';
 import ScratchGame from './components/ScratchGame';
 import PuzzleGame from './components/PuzzleGame';
+import MemoryGame from './components/MemoryGame';
+import ConstellationGame from './components/ConstellationGame';
+import YearRecap from './components/YearRecap';
+
+const ENABLE_YEAR_RECAP = false; // Cambiar a true para activar el Especial Fin de Año 2026 -> 2027
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
-  const [welcomeStep, setWelcomeStep] = useState('scratch'); // 'scratch' -> 'puzzle' -> 'done'
+  const [welcomeStep, setWelcomeStep] = useState('scratch'); // 'scratch' -> 'puzzle' -> 'memory' -> 'constellation' -> ('recap') -> 'done'
+  const [letterBackTarget, setLetterBackTarget] = useState('memories');
 
   const handleNavigate = (page) => {
+    if (page === 'letter') {
+      setLetterBackTarget('memories');
+    }
     setCurrentPage(page);
+  };
+
+  const openLetterFrom = (fromPage) => {
+    setLetterBackTarget(fromPage);
+    setWelcomeStep('done');
+    setCurrentPage('letter');
   };
 
   if (welcomeStep === 'scratch') {
@@ -37,10 +52,6 @@ function App() {
       <ScratchGame
         onNext={() => setWelcomeStep('puzzle')}
         onComplete={() => setWelcomeStep('done')}
-        onOpenLetter={() => {
-          setWelcomeStep('done');
-          setCurrentPage('letter');
-        }}
       />
     );
   }
@@ -48,11 +59,38 @@ function App() {
   if (welcomeStep === 'puzzle') {
     return (
       <PuzzleGame
+        onNext={() => setWelcomeStep('memory')}
         onComplete={() => setWelcomeStep('done')}
-        onOpenLetter={() => {
-          setWelcomeStep('done');
-          setCurrentPage('letter');
-        }}
+        onOpenLetter={() => openLetterFrom('home')}
+        nextLabel="Siguiente capítulo: Mes 8 🃏 →"
+      />
+    );
+  }
+
+  if (welcomeStep === 'memory') {
+    return (
+      <MemoryGame
+        onNext={() => setWelcomeStep('constellation')}
+        onComplete={() => setWelcomeStep('done')}
+        nextLabel="Siguiente capítulo: Mes 9 ✨ →"
+      />
+    );
+  }
+
+  if (welcomeStep === 'constellation') {
+    return (
+      <ConstellationGame
+        onNext={ENABLE_YEAR_RECAP ? () => setWelcomeStep('recap') : undefined}
+        onComplete={() => setWelcomeStep('done')}
+        nextLabel={ENABLE_YEAR_RECAP ? 'Ver Especial Fin de Año 🎆 →' : undefined}
+      />
+    );
+  }
+
+  if (ENABLE_YEAR_RECAP && welcomeStep === 'recap') {
+    return (
+      <YearRecap
+        onComplete={() => setWelcomeStep('done')}
       />
     );
   }
@@ -83,9 +121,9 @@ function App() {
         </div>
       )}
 
-      {/* Vienen desde Memories */}
+      {/* Vienen desde Memories (o accesos directos) */}
       {currentPage === 'letter' && (
-        <Letters onBack={() => handleNavigate('memories')} />
+        <Letters onBack={() => handleNavigate(letterBackTarget)} />
       )}
       {currentPage === 'photos' && (
         <Photos onBack={() => handleNavigate('memories')} />
@@ -107,17 +145,36 @@ function App() {
       {currentPage === 'welcome' && (
         <WelcomeLetter onComplete={() => handleNavigate('home')} />
       )}
+
+      {/* Dinámicas mensuales y Fin de Año (accesibles desde Months) */}
       {currentPage === 'puzzle' && (
         <PuzzleGame
-          onComplete={() => handleNavigate('home')}
-          onOpenLetter={() => handleNavigate('letter')}
+          onComplete={() => handleNavigate('months')}
+          onOpenLetter={() => openLetterFrom('months')}
         />
       )}
       {currentPage === 'scratch' && (
         <ScratchGame
           onNext={() => setCurrentPage('puzzle')}
-          onComplete={() => setCurrentPage('home')}
-          onOpenLetter={() => setCurrentPage('letter')}
+          onComplete={() => setCurrentPage('months')}
+        />
+      )}
+      {currentPage === 'memory' && (
+        <MemoryGame
+          onBack={() => handleNavigate('months')}
+          onComplete={() => handleNavigate('months')}
+        />
+      )}
+      {currentPage === 'constellation' && (
+        <ConstellationGame
+          onBack={() => handleNavigate('months')}
+          onComplete={() => handleNavigate('months')}
+        />
+      )}
+      {ENABLE_YEAR_RECAP && currentPage === 'recap' && (
+        <YearRecap
+          onBack={() => handleNavigate('months')}
+          onComplete={() => handleNavigate('months')}
         />
       )}
     </div>

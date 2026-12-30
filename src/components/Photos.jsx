@@ -127,7 +127,9 @@ export default function Photos({ onBack }) {
     setTimeout(() => setIsVisible(true), 80);
 
     // Partículas doradas de fondo
-    if (particlesRef.current) {
+    const container = particlesRef.current;
+    if (container) {
+      container.innerHTML = '';
       for (let i = 0; i < 18; i++) {
         const p = document.createElement('div');
         p.className = 'p-gold';
@@ -139,8 +141,11 @@ export default function Photos({ onBack }) {
           --delay2:${(Math.random()*7).toFixed(1)}s;
           --drift:${((Math.random()-0.5)*50).toFixed(0)}px;
         `;
-        particlesRef.current.appendChild(p);
+        container.appendChild(p);
       }
+      return () => {
+        container.innerHTML = '';
+      };
     }
   }, []);
 

@@ -1,5 +1,28 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import BackButton from './ui/BackButton';
+
+const REASONS_CSS = `
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.12); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.07); }
+    56%       { transform: scale(1); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+`;
+
+function shuffleReasons(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 const REASONS = [
   "Por la forma en que sonríes cuando me ves.",
@@ -105,26 +128,20 @@ const REASONS = [
 ];
 
 function Reasons({ onBack }) {
-  const [shuffledReasons, setShuffledReasons] = useState([]);
+  const [shuffledReasons] = useState(() => shuffleReasons(REASONS));
   const [currentReason, setCurrentReason] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [clickCount, setClickCount] = useState(0);
   const [showFinalLetter, setShowFinalLetter] = useState(false);
 
-  // Mezclar las razones al inicio para que salgan en orden aleatorio pero sin repetir
-  useEffect(() => {
-    const shuffled = [...REASONS].sort(() => Math.random() - 0.5);
-    setShuffledReasons(shuffled);
-  }, []);
-
   const handleReveal = () => {
     if (isAnimating || showFinalLetter) return;
-    
+
     setIsAnimating(true);
-    
+
     setTimeout(() => {
-      if (clickCount >= REASONS.length - 1) {
-        // Si ya se mostraron todas, mostrar la carta final
+      if (clickCount >= REASONS.length) {
+        // Si ya se mostraron las 100 razones, mostrar la carta final
         setShowFinalLetter(true);
       } else {
         // Mostrar la siguiente razón de la lista mezclada
@@ -147,6 +164,7 @@ function Reasons({ onBack }) {
       padding: '24px',
       overflow: 'hidden',
     }}>
+      <style>{REASONS_CSS}</style>
       {/* Botón de volver */}
       <BackButton onClick={onBack} />
 

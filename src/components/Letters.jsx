@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import BackButton from './ui/BackButton';
 import LetterDisplay from './LetterDisplay';
+import { MONTH_8_LETTER, MONTH_9_LETTER } from '../data/specialChapters';
 
 function Letters({ onBack }) {
   const [selectedLetter, setSelectedLetter] = useState(null);
@@ -20,7 +21,9 @@ function Letters({ onBack }) {
     }
 
     // Partículas doradas
-    if (particlesRef.current) {
+    const container = particlesRef.current;
+    if (container) {
+      container.innerHTML = '';
       for (let i = 0; i < 20; i++) {
         const p = document.createElement('div');
         const sz = 1 + Math.random() * 2;
@@ -33,12 +36,37 @@ function Letters({ onBack }) {
           --drift:${((Math.random()-0.5)*50).toFixed(0)}px;
           animation:rise var(--dur) var(--delay) infinite ease-in;
         `;
-        particlesRef.current.appendChild(p);
+        container.appendChild(p);
       }
+      return () => {
+        container.innerHTML = '';
+      };
     }
   }, []);
 
   const letters = [
+    {
+      id: 10,
+      title: MONTH_9_LETTER.title,
+      date: "Mes 9",
+      preview: "Llegamos a los 9 meses y encima en una época tan especial como diciembre...",
+      content: MONTH_9_LETTER.message,
+      icon: "🌟",
+      author: MONTH_9_LETTER.author,
+      accent: 'rgba(201,168,76,0.6)',
+      accentSoft: 'rgba(201,168,76,0.12)',
+    },
+    {
+      id: 9,
+      title: MONTH_8_LETTER.title,
+      date: "Mes 8",
+      preview: "Gracias por estos 8 meses que llevamos juntos. Honestamente ya no me miro sin ti...",
+      content: MONTH_8_LETTER.message,
+      icon: "🃏",
+      author: MONTH_8_LETTER.author,
+      accent: 'rgba(192,56,85,0.6)',
+      accentSoft: 'rgba(192,56,85,0.12)',
+    },
     {
       id: 8,
       title: "Felices 7 Meses",

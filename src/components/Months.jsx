@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import BackButton from './ui/BackButton';
+import { MONTH_7_TEXT, MONTH_8_LETTER, MONTH_9_LETTER } from '../data/specialChapters';
 
 const MONTHS_CSS = `
   @keyframes fadeUp {
@@ -154,14 +155,28 @@ const MONTHS_DATA = [
   },
   {
     num: 7,
-    status: 'special',
+    status: 'completed',
     icon: '🌹',
     title: '¡Siete Meses!',
     short: 'Más unidos que nunca.',
-    message: '¡Felices 7 meses, mi niña hermosa! Ya dejamos atrás el medio año y cada nuevo día a tu lado me demuestra que eres lo mejor que me ha pasado. Me encanta cómo crecemos juntos, la complicidad que tenemos y cómo afrontamos todo como un gran equipo. Admiro tu belleza, tu inteligencia y tu fortaleza. Gracias por regalarme estos siete meses llenos de tanta felicidad y amor. ¡Vamos por muchísimos más! Te amo con toda mi alma.'
+    message: MONTH_7_TEXT,
   },
-  { num: 8, status: 'locked' },
-  { num: 9, status: 'locked' },
+  {
+    num: 8,
+    status: 'completed',
+    icon: '🃏',
+    title: '¡Ocho Meses!',
+    short: MONTH_8_LETTER.subtitle,
+    message: MONTH_8_LETTER.message,
+  },
+  {
+    num: 9,
+    status: 'special',
+    icon: '🌟',
+    title: '¡Nueve Meses!',
+    short: MONTH_9_LETTER.subtitle,
+    message: MONTH_9_LETTER.message,
+  },
   { num: 10, status: 'locked' },
   { num: 11, status: 'locked' },
   { num: 12, status: 'locked' },
@@ -209,23 +224,31 @@ export default function Months({ onBack, onNavigate }) {
     }
   }, []);
 
-  // Generar corazones flotantes cuando se abre el mes especial
+  // Generar corazones flotantes cuando se abre el mes especial (limitado para no acumular nodos)
   useEffect(() => {
     if (selectedMonth && selectedMonth.status === 'special') {
       const interval = setInterval(() => {
-        setHearts(prev => [...prev, {
-          id: Date.now(),
-          left: 20 + Math.random() * 60, // 20% to 80%
-        }]);
-      }, 300);
+        setHearts(prev => [
+          ...prev.slice(-14),
+          {
+            id: Date.now() + Math.random(),
+            left: 20 + Math.random() * 60,
+          }
+        ]);
+      }, 350);
       return () => clearInterval(interval);
-    } else {
-      setHearts([]);
     }
+    return undefined;
   }, [selectedMonth]);
+
+  const closeModal = () => {
+    setSelectedMonth(null);
+    setHearts([]);
+  };
 
   const handleCardClick = (month) => {
     if (month.status !== 'locked') {
+      setHearts([]);
       setSelectedMonth(month);
     }
   };
@@ -344,9 +367,9 @@ export default function Months({ onBack, onNavigate }) {
 
       {/* Modal para leer el mensaje del mes */}
       {selectedMonth && (
-        <div className="modal-overlay" onClick={() => setSelectedMonth(null)}>
+        <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-content" onClick={e => e.stopPropagation()}>
-            <button className="close-btn" onClick={() => setSelectedMonth(null)}>×</button>
+            <button className="close-btn" onClick={closeModal}>×</button>
             
             <div style={{ fontSize: '48px', marginBottom: '16px' }}>
               {selectedMonth.icon}
@@ -369,7 +392,8 @@ export default function Months({ onBack, onNavigate }) {
               fontWeight: 300,
               color: 'rgba(255,255,255,0.8)',
               lineHeight: 1.8,
-              textAlign: 'justify'
+              textAlign: 'left',
+              whiteSpace: 'pre-line'
             }}>
               {selectedMonth.message}
             </p>
@@ -378,7 +402,7 @@ export default function Months({ onBack, onNavigate }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>
                 <button
                   onClick={() => {
-                    setSelectedMonth(null);
+                    closeModal();
                     onNavigate('puzzle');
                   }}
                   style={{
@@ -402,7 +426,7 @@ export default function Months({ onBack, onNavigate }) {
 
                 <button
                   onClick={() => {
-                    setSelectedMonth(null);
+                    closeModal();
                     onNavigate('scratch');
                   }}
                   style={{
@@ -420,6 +444,60 @@ export default function Months({ onBack, onNavigate }) {
                   }}
                 >
                   🎰 Rasca y Gana Romántico
+                </button>
+              </div>
+            )}
+
+            {selectedMonth.num === 8 && onNavigate && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>
+                <button
+                  onClick={() => {
+                    closeModal();
+                    onNavigate('memory');
+                  }}
+                  style={{
+                    padding: '12px 24px',
+                    background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: '#1a080d',
+                    border: 'none',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 15px rgba(201,168,76,0.3)',
+                  }}
+                >
+                  🃏 Jugar Memorama del Mes 8 ✨
+                </button>
+              </div>
+            )}
+
+            {selectedMonth.num === 9 && onNavigate && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '22px' }}>
+                <button
+                  onClick={() => {
+                    closeModal();
+                    onNavigate('constellation');
+                  }}
+                  style={{
+                    padding: '12px 24px',
+                    background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: '#1a080d',
+                    border: 'none',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 15px rgba(201,168,76,0.3)',
+                  }}
+                >
+                  🌟 Ver Constelación de 12 Estrellas
                 </button>
               </div>
             )}

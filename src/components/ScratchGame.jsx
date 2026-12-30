@@ -64,7 +64,22 @@ const SCRATCH_CSS = `
   }
 `;
 
-export default function ScratchGame({ onComplete, onNext, onOpenLetter }) {
+const createConfettiBurst = (chars, count, durBase, durSpread, sizeBase, sizeSpread) => {
+  const items = [];
+  for (let i = 0; i < count; i++) {
+    items.push({
+      id: i,
+      char: chars[Math.floor(Math.random() * chars.length)],
+      left: Math.random() * 95,
+      delay: Math.random() * 2,
+      dur: durBase + Math.random() * durSpread,
+      size: sizeBase + Math.random() * sizeSpread
+    });
+  }
+  return items;
+};
+
+export default function ScratchGame({ onComplete, onNext }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const [isRevealed, setIsRevealed] = useState(false);
@@ -74,6 +89,8 @@ export default function ScratchGame({ onComplete, onNext, onOpenLetter }) {
   const isDrawing = useRef(false);
   const lastPoint = useRef(null);
   const scratchCount = useRef(0);
+  const isRevealedRef = useRef(false);
+  const hasStartedRef = useRef(false);
 
   // Inyectar CSS
   useEffect(() => {
@@ -85,11 +102,12 @@ export default function ScratchGame({ onComplete, onNext, onOpenLetter }) {
     }
   }, []);
 
-  // Inicializar Canvas con capa dorada
-  const initCanvas = useCallback(() => {
+  // Inicializar Canvas con capa dorada (sin borrar el progreso si ya empezó o ya fue revelado)
+  const initCanvas = useCallback((force = false) => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
+    if (!force && (hasStartedRef.current || isRevealedRef.current)) return;
 
     const rect = container.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
@@ -181,20 +199,30 @@ export default function ScratchGame({ onComplete, onNext, onOpenLetter }) {
   }, []);
 
   useEffect(() => {
-    initCanvas();
-    window.addEventListener('resize', initCanvas);
-    return () => window.removeEventListener('resize', initCanvas);
+    initCanvas(true);
+    const handleResize = () => initCanvas(false);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, [initCanvas]);
+
+  // Lanzar revelación completa y celebración
+  const triggerReveal = useCallback(() => {
+    if (isRevealedRef.current) return;
+    isRevealedRef.current = true;
+    setIsRevealed(true);
+    setScratchPercent(100);
+    setConfetti(createConfettiBurst(['💖', '✨', '🌹', '🥂', '🎉', '🌟'], 40, 3, 2.5, 16, 20));
+  }, []);
 
   // Calcular porcentaje raspado
   const calculateScratchPercent = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || isRevealed) return;
+    if (!canvas || isRevealedRef.current) return;
 
     const ctx = canvas.getContext('2d');
     const width = canvas.width;
     const height = canvas.height;
-    
+
     // Muestreo optimizado cada 16 píxeles
     const step = 16;
     const imageData = ctx.getImageData(0, 0, width, height);
@@ -216,31 +244,10 @@ export default function ScratchGame({ onComplete, onNext, onOpenLetter }) {
     setScratchPercent(percent);
 
     // Revelar automáticamente a partir del 45%
-    if (percent >= 45 && !isRevealed) {
+    if (percent >= 45) {
       triggerReveal();
     }
-  }, [isRevealed]);
-
-  // Lanzar revelación completa y celebración
-  const triggerReveal = () => {
-    setIsRevealed(true);
-    setScratchPercent(100);
-
-    // Generar lluvia de corazones y confeti
-    const hearts = ['💖', '✨', '🌹', '🥂', '🎉', '🌟'];
-    const items = [];
-    for (let i = 0; i < 40; i++) {
-      items.push({
-        id: i,
-        char: hearts[Math.floor(Math.random() * hearts.length)],
-        left: Math.random() * 95,
-        delay: Math.random() * 2,
-        dur: 3 + Math.random() * 2.5,
-        size: 16 + Math.random() * 20
-      });
-    }
-    setConfetti(items);
-  };
+  }, [triggerReveal]);
 
   // Coordenadas de toque / mouse relativas al canvas
   const getCoordinates = (e) => {
@@ -291,6 +298,7 @@ export default function ScratchGame({ onComplete, onNext, onOpenLetter }) {
   const handleStart = (e) => {
     if (isRevealed) return;
     isDrawing.current = true;
+    hasStartedRef.current = true;
     setHasStartedScratching(true);
     const coords = getCoordinates(e);
     scratch(coords);

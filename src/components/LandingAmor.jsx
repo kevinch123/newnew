@@ -325,13 +325,15 @@ function LandingAmor({ onBack }) {
       style.id = 'landing-styles'; style.textContent = CSS_ANIMATIONS;
       document.head.appendChild(style);
     }
-    if (particlesRef.current) {
+    const particlesEl = particlesRef.current;
+    if (particlesEl) {
+      particlesEl.innerHTML = '';
       for (let i = 0; i < 24; i++) {
         const p = document.createElement('div');
         p.className = 'p-dot';
         const sz = 1 + Math.random() * 2;
         p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:${Math.random()*40}%;--dur:${(4+Math.random()*5).toFixed(1)}s;--delay:${(Math.random()*6).toFixed(1)}s;--drift:${((Math.random()-0.5)*50).toFixed(0)}px;`;
-        particlesRef.current.appendChild(p);
+        particlesEl.appendChild(p);
       }
     }
     const observer = new IntersectionObserver(
@@ -345,8 +347,11 @@ function LandingAmor({ onBack }) {
         console.log('Autoplay bloqueado. Dale play manualmente.');
       });
     }
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      if (particlesEl) particlesEl.innerHTML = '';
+    };
+  }, [AUDIO_SRC]);
 
   const goldText = {
     background: 'linear-gradient(135deg, #c9a84c, #f5e09a 45%, #c9a84c)',
@@ -433,7 +438,7 @@ function LandingAmor({ onBack }) {
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(28px,6vw,56px)', fontWeight: 300, fontStyle: 'italic', marginBottom: '16px' }}>
             Te quiero,<br /><span style={goldText}>mi amor</span>
           </h2>
-          <p style={{ fontSize: 'clamp(11px,2vw,13px)', fontWeight: 200, color: 'rgba(255,255,255,0.3)', letterSpacing: '4px', textTransform: 'uppercase', marginBottom: '40px' }}>Ahora y siempre. Gracias por estos 3 meses, vamos por mas amor linda</p>
+          <p style={{ fontSize: 'clamp(11px,2vw,13px)', fontWeight: 200, color: 'rgba(255,255,255,0.3)', letterSpacing: '4px', textTransform: 'uppercase', marginBottom: '40px' }}>Ahora y siempre. Gracias por cada mes juntos, vamos por muchos más amor linda</p>
           <div style={{ width: '1px', height: '60px', background: 'linear-gradient(180deg, rgba(201,168,76,0.4), transparent)', margin: '0 auto 24px' }} />
           <p style={{ fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: 'rgba(201,168,76,0.4)' }}>✦ &nbsp; hecho con todo mi corazón &nbsp; ✦</p>
         </div>

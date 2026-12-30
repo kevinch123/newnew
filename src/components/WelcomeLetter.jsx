@@ -135,6 +135,19 @@ const WELCOME_CSS = `
   }
 `;
 
+const BG_STARS = [
+  { left: '8%',  delay: '0.2s', duration: '4.1s', size: '24px' },
+  { left: '19%', delay: '1.4s', duration: '5.3s', size: '30px' },
+  { left: '31%', delay: '0.8s', duration: '3.8s', size: '22px' },
+  { left: '42%', delay: '2.1s', duration: '4.9s', size: '34px' },
+  { left: '53%', delay: '0.5s', duration: '5.6s', size: '26px' },
+  { left: '64%', delay: '1.9s', duration: '4.3s', size: '32px' },
+  { left: '75%', delay: '0.3s', duration: '5.0s', size: '25px' },
+  { left: '84%', delay: '2.5s', duration: '3.9s', size: '29px' },
+  { left: '92%', delay: '1.1s', duration: '4.7s', size: '23px' },
+  { left: '14%', delay: '2.8s', duration: '5.2s', size: '28px' },
+];
+
 export default function WelcomeLetter({ onComplete }) {
   const [step, setStep] = useState(0);
 
@@ -155,15 +168,15 @@ export default function WelcomeLetter({ onComplete }) {
     <div className="welcome-overlay">
       {/* Decoración de fondo */}
       <div className="hearts-bg">
-        {[...Array(10)].map((_, i) => (
+        {BG_STARS.map((star, i) => (
           <div
             key={i}
             className="bg-heart"
             style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${3 + Math.random() * 3}s`,
-              fontSize: `${20 + Math.random() * 20}px`
+              left: star.left,
+              animationDelay: star.delay,
+              animationDuration: star.duration,
+              fontSize: star.size
             }}
           >
             ✧
@@ -197,7 +210,7 @@ export default function WelcomeLetter({ onComplete }) {
           <div className="letter-signature">
             Con todo mi amor,
             <br />
-            <span style={{ fontSize: '18px', color: '#555' }}>[Kevin Chachinoy]</span>
+            <span style={{ fontSize: '18px', color: '#555' }}>Kevin Chachinoy</span>
           </div>
           <button className="enter-btn" onClick={() => setStep(2)}>
             Siguiente ✨

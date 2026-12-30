@@ -86,9 +86,42 @@ const PUZZLE_LEVELS = [
   },
 ];
 
-export default function PuzzleGame({ onComplete, onOpenLetter }) {
+const createPuzzleConfetti = (icons, count, durBase, durSpread, sizeBase, sizeSpread, maxDelay) => {
+  const items = [];
+  for (let i = 0; i < count; i++) {
+    items.push({
+      id: i,
+      char: icons[Math.floor(Math.random() * icons.length)],
+      left: Math.random() * 94,
+      delay: Math.random() * maxDelay,
+      dur: durBase + Math.random() * durSpread,
+      size: sizeBase + Math.random() * sizeSpread
+    });
+  }
+  return items;
+};
+
+function createShuffledTiles() {
+  const initial = Array.from({ length: 9 }, (_, i) => i);
+  const shuffled = [...initial];
+  let isDifferent = false;
+
+  while (!isDifferent) {
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const correctInitial = shuffled.filter((val, idx) => val === idx).length;
+    if (correctInitial < 5) {
+      isDifferent = true;
+    }
+  }
+  return shuffled;
+}
+
+export default function PuzzleGame({ onComplete, onNext, onOpenLetter, nextLabel }) {
   const [currentLevelIndex, setCurrentLevelIndex] = useState(0);
-  const [tiles, setTiles] = useState([]);
+  const [tiles, setTiles] = useState(() => createShuffledTiles());
   const [selectedTileIndex, setSelectedTileIndex] = useState(null);
   const [isLevelCompleted, setIsLevelCompleted] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
@@ -110,34 +143,12 @@ export default function PuzzleGame({ onComplete, onOpenLetter }) {
   }, []);
 
   // Inicializar nivel
-  const initLevel = (levelIdx) => {
+  const initLevel = () => {
     setIsLevelCompleted(false);
     setSelectedTileIndex(null);
     setShowPreview(false);
-
-    // Crear arreglo [0, 1, ..., 8]
-    const initial = Array.from({ length: 9 }, (_, i) => i);
-    let shuffled = [...initial];
-    let isDifferent = false;
-
-    // Asegurar que comience barajado
-    while (!isDifferent) {
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      const correctInitial = shuffled.filter((val, idx) => val === idx).length;
-      if (correctInitial < 5) {
-        isDifferent = true;
-      }
-    }
-
-    setTiles(shuffled);
+    setTiles(createShuffledTiles());
   };
-
-  useEffect(() => {
-    initLevel(currentLevelIndex);
-  }, [currentLevelIndex]);
 
   // Manejar click/tap en fichas
   const handleTileClick = (index) => {
@@ -179,34 +190,10 @@ export default function PuzzleGame({ onComplete, onOpenLetter }) {
       }
 
       // Lluvia de corazones masiva
-      const icons = ['💖', '✨', '🌹', '🥂', '🎉', '🌟', '🥰'];
-      const items = [];
-      for (let i = 0; i < 50; i++) {
-        items.push({
-          id: i,
-          char: icons[Math.floor(Math.random() * icons.length)],
-          left: Math.random() * 94,
-          delay: Math.random() * 2,
-          dur: 3 + Math.random() * 2.5,
-          size: 16 + Math.random() * 22
-        });
-      }
-      setConfetti(items);
+      setConfetti(createPuzzleConfetti(['💖', '✨', '🌹', '🥂', '🎉', '🌟', '🥰'], 50, 3, 2.5, 16, 22, 2));
     } else {
       // Confeti sutil para niveles intermedios
-      const icons = ['✨', '💖', '🌸'];
-      const items = [];
-      for (let i = 0; i < 20; i++) {
-        items.push({
-          id: i,
-          char: icons[Math.floor(Math.random() * icons.length)],
-          left: Math.random() * 94,
-          delay: Math.random() * 1.5,
-          dur: 2.5 + Math.random() * 2,
-          size: 14 + Math.random() * 16
-        });
-      }
-      setConfetti(items);
+      setConfetti(createPuzzleConfetti(['✨', '💖', '🌸'], 20, 2.5, 2, 14, 16, 1.5));
     }
   };
 
@@ -215,6 +202,7 @@ export default function PuzzleGame({ onComplete, onOpenLetter }) {
     if (currentLevelIndex < PUZZLE_LEVELS.length - 1) {
       setConfetti([]);
       setCurrentLevelIndex(prev => prev + 1);
+      initLevel();
     }
   };
 
@@ -668,27 +656,53 @@ export default function PuzzleGame({ onComplete, onOpenLetter }) {
             </button>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <button
-                onClick={onOpenLetter}
-                style={{
-                  width: '100%',
-                  padding: '13px',
-                  background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
-                  color: '#1a080d',
-                  border: 'none',
-                  borderRadius: '30px',
-                  fontFamily: "'Jost', sans-serif",
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  letterSpacing: '1.5px',
-                  textTransform: 'uppercase',
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 18px rgba(201,168,76,0.4)',
-                  transition: 'all 0.25s ease',
-                }}
-              >
-                Leer Gran Carta del 7mo Mes 💌
-              </button>
+              {onNext && (
+                <button
+                  onClick={onNext}
+                  style={{
+                    width: '100%',
+                    padding: '13px',
+                    background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: '#1a080d',
+                    border: 'none',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 18px rgba(201,168,76,0.4)',
+                    transition: 'all 0.25s ease',
+                  }}
+                >
+                  {nextLabel || 'Siguiente capítulo: Mes 8 ➔'}
+                </button>
+              )}
+
+              {onOpenLetter && (
+                <button
+                  onClick={onOpenLetter}
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    background: onNext ? 'rgba(201,168,76,0.12)' : 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: onNext ? '#f5e09a' : '#1a080d',
+                    border: onNext ? '1px solid rgba(201,168,76,0.4)' : 'none',
+                    borderRadius: '30px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    letterSpacing: '1.2px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    boxShadow: onNext ? 'none' : '0 4px 18px rgba(201,168,76,0.4)',
+                    transition: 'all 0.25s ease',
+                  }}
+                >
+                  Leer Gran Carta del 7mo Mes 💌
+                </button>
+              )}
 
               <button
                 onClick={onComplete}

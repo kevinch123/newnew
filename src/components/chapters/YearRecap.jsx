@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import {
   YEAR_RECAP_SLIDES,
   YEAR_RECAP_AUDIO,
+  YEAR_RECAP_SONG_LABEL,
   NEW_YEAR_WISHES,
   NEW_YEAR_LETTER,
 } from '../../data/specialChapters';
@@ -11,13 +12,33 @@ const RECAP_CSS = `
     from { opacity: 0; transform: translateY(18px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  @keyframes recZoom {
+  @keyframes recZoomIn {
     from { transform: scale(1.0); }
-    to   { transform: scale(1.12); }
+    to   { transform: scale(1.13); }
   }
-  @keyframes recFlash {
-    0%   { opacity: 0.45; }
+  @keyframes recZoomOut {
+    from { transform: scale(1.13); }
+    to   { transform: scale(1.0); }
+  }
+  @keyframes recPanLeft {
+    from { transform: scale(1.12) translateX(2.5%); }
+    to   { transform: scale(1.12) translateX(-2.5%); }
+  }
+  @keyframes recPanRight {
+    from { transform: scale(1.12) translateX(-2.5%); }
+    to   { transform: scale(1.12) translateX(2.5%); }
+  }
+  @keyframes recFlashFast {
+    0%   { opacity: 0.5; }
     100% { opacity: 0; }
+  }
+  @keyframes recFlashSoft {
+    0%   { opacity: 0.22; }
+    100% { opacity: 0; }
+  }
+  @keyframes recSparkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8) translateY(0); }
+    50%      { opacity: 0.9;  transform: scale(1.25) translateY(-10px); }
   }
   @keyframes recShimmer {
     0%   { background-position: -200% center; }
@@ -33,14 +54,33 @@ const RECAP_CSS = `
   }
 `;
 
-// Curva de ritmo estilo TikTok: suave al inicio -> ráfaga rápida -> freno emotivo al final
-function getSlideDurationMs(index, total) {
-  if (index < 3) return 900;
-  if (index >= total - 2) return 1300;
-  const mid = (index - 3) / Math.max(1, total - 5);
-  // Acelera hasta ~180ms en el centro y vuelve a frenar ligeramente
-  const wave = Math.sin(mid * Math.PI);
-  return Math.round(380 - wave * 200);
+const CLIMAX_SPARKLES = [
+  { left: '14%', top: '24%', size: '18px', delay: '0s' },
+  { left: '82%', top: '20%', size: '16px', delay: '0.5s' },
+  { left: '22%', top: '68%', size: '14px', delay: '0.9s' },
+  { left: '78%', top: '64%', size: '20px', delay: '0.3s' },
+  { left: '50%', top: '16%', size: '15px', delay: '1.1s' },
+];
+
+const MOTION_ANIMATION = {
+  'zoom-in': 'recZoomIn',
+  'zoom-out': 'recZoomOut',
+  'pan-left': 'recPanLeft',
+  'pan-right': 'recPanRight',
+};
+
+function formatClock(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function getSlideDurationMs(slide, index, total) {
+  if (slide?.durationMs) return slide.durationMs;
+  if (index < 3) return 3200;
+  if (index >= total - 2) return 4000;
+  return 2000;
 }
 
 // Canvas ligero de fuegos artificiales y confeti dorado para el cierre
@@ -136,12 +176,16 @@ export default function YearRecap({ onComplete, onBack }) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [audioTime, setAudioTime] = useState(0);
+  const [audioDuration, setAudioDuration] = useState(172);
   const [litWishes, setLitWishes] = useState([]);
   const [showLetter, setShowLetter] = useState(false);
   const audioRef = useRef(null);
+  const videoRef = useRef(null);
 
   const totalSlides = YEAR_RECAP_SLIDES.length;
   const currentSlide = YEAR_RECAP_SLIDES[slideIndex] || YEAR_RECAP_SLIDES[0];
+  const progressPct = totalSlides > 0 ? ((slideIndex + 1) / totalSlides) * 100 : 0;
 
   useEffect(() => {
     if (!document.getElementById('year-recap-css')) {
@@ -152,12 +196,11 @@ export default function YearRecap({ onComplete, onBack }) {
     }
   }, []);
 
-  // Avance automático estilo TikTok (respeta durationMs en clips de video)
+  // Avance automático sincronizado con la curva cinematográfica de la canción
   useEffect(() => {
-    if (phase !== 'playing' || isPaused) return;
+    if (phase !== 'playing' || isPaused) return undefined;
 
-    const slide = YEAR_RECAP_SLIDES[slideIndex];
-    const delay = slide?.durationMs || getSlideDurationMs(slideIndex, totalSlides);
+    const delay = getSlideDurationMs(YEAR_RECAP_SLIDES[slideIndex], slideIndex, totalSlides);
     const timer = setTimeout(() => {
       if (slideIndex < totalSlides - 1) {
         setSlideIndex((prev) => prev + 1);
@@ -169,9 +212,42 @@ export default function YearRecap({ onComplete, onBack }) {
     return () => clearTimeout(timer);
   }, [phase, isPaused, slideIndex, totalSlides]);
 
+  // Pausar/reanudar también el video actual si el slide es un clip
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (isPaused) vid.pause();
+    else vid.play().catch(() => {});
+  }, [isPaused, slideIndex]);
+
+  // Controles de teclado durante la reproducción
+  useEffect(() => {
+    if (phase !== 'playing') return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'ArrowRight') {
+        setSlideIndex((prev) => Math.min(totalSlides - 1, prev + 1));
+      } else if (e.key === 'ArrowLeft') {
+        setSlideIndex((prev) => Math.max(0, prev - 1));
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        setIsPaused((prev) => {
+          const next = !prev;
+          if (audioRef.current) {
+            if (next) audioRef.current.pause();
+            else audioRef.current.play().catch(() => {});
+          }
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [phase, totalSlides]);
+
   const startRecap = () => {
     setSlideIndex(0);
     setIsPaused(false);
+    setAudioTime(0);
     setPhase('playing');
     if (audioRef.current) {
       audioRef.current.currentTime = 0;
@@ -180,10 +256,25 @@ export default function YearRecap({ onComplete, onBack }) {
     }
   };
 
+  const togglePause = () => {
+    const nextPaused = !isPaused;
+    setIsPaused(nextPaused);
+    if (audioRef.current) {
+      if (nextPaused) audioRef.current.pause();
+      else audioRef.current.play().catch(() => {});
+    }
+  };
+
   const toggleMute = () => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
     if (audioRef.current) audioRef.current.muted = nextMuted;
+  };
+
+  const goPrevSlide = () => setSlideIndex((prev) => Math.max(0, prev - 1));
+  const goNextSlide = () => {
+    if (slideIndex < totalSlides - 1) setSlideIndex((prev) => prev + 1);
+    else setPhase('finale');
   };
 
   const toggleWish = (idx) => {
@@ -195,6 +286,9 @@ export default function YearRecap({ onComplete, onBack }) {
     if (onBack) onBack();
     else if (onComplete) onComplete();
   };
+
+  const slideDurationSec = getSlideDurationMs(currentSlide, slideIndex, totalSlides) / 1000;
+  const motionName = MOTION_ANIMATION[currentSlide.motion] || 'recZoomIn';
 
   return (
     <div style={{
@@ -211,14 +305,23 @@ export default function YearRecap({ onComplete, onBack }) {
       alignItems: 'center',
       justifyContent: 'center',
     }}>
-      <audio ref={audioRef} src={YEAR_RECAP_AUDIO} loop preload="auto" />
+      <audio
+        ref={audioRef}
+        src={YEAR_RECAP_AUDIO}
+        loop
+        preload="auto"
+        onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => {
+          if (e.currentTarget.duration) setAudioDuration(e.currentTarget.duration);
+        }}
+      />
 
       {/* ── FASE 1: INTRO ── */}
       {phase === 'intro' && (
         <div style={{
           textAlign: 'center',
           padding: '28px 24px',
-          maxWidth: '460px',
+          maxWidth: '470px',
           animation: 'recFadeUp 0.8s ease',
           position: 'relative',
           zIndex: 10,
@@ -240,32 +343,50 @@ export default function YearRecap({ onComplete, onBack }) {
           <p style={{
             fontFamily: "'Cormorant Garamond', serif",
             fontStyle: 'italic',
-            fontSize: '20px',
-            color: 'rgba(255,255,255,0.8)',
-            margin: '0 0 28px',
+            fontSize: '21px',
+            color: 'rgba(255,255,255,0.85)',
+            margin: '0 0 16px',
             lineHeight: 1.5,
           }}>
-            Nuestro año juntos en segundos… sube el volumen y dale play ✨
+            Nuestro año juntos en fotos y videos… sube el volumen y dale play ✨
           </p>
 
-          <button
-            onClick={startRecap}
-            style={{
-              padding: '15px 34px',
-              borderRadius: '999px',
-              border: 'none',
-              background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
-              color: '#1a080d',
-              fontSize: '13.5px',
-              fontWeight: 600,
-              letterSpacing: '1.5px',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              boxShadow: '0 0 30px rgba(201,168,76,0.4)',
-            }}
-          >
-            ▶ Empezar recap
-          </button>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '5px 14px',
+            borderRadius: '999px',
+            background: 'rgba(201,168,76,0.1)',
+            border: '1px solid rgba(201,168,76,0.32)',
+            fontSize: '11.5px',
+            color: '#f5e09a',
+            marginBottom: '26px',
+          }}>
+            <span>🎵</span>
+            <span>{YEAR_RECAP_SONG_LABEL} · {totalSlides} recuerdos</span>
+          </div>
+
+          <div>
+            <button
+              onClick={startRecap}
+              style={{
+                padding: '15px 34px',
+                borderRadius: '999px',
+                border: 'none',
+                background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                color: '#1a080d',
+                fontSize: '13.5px',
+                fontWeight: 600,
+                letterSpacing: '1.5px',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                boxShadow: '0 0 30px rgba(201,168,76,0.4)',
+              }}
+            >
+              ▶ Empezar recap
+            </button>
+          </div>
 
           <div style={{ marginTop: '18px' }}>
             <button
@@ -286,58 +407,57 @@ export default function YearRecap({ onComplete, onBack }) {
         </div>
       )}
 
-      {/* ── FASE 2: RECAP RÁPIDO ESTILO TIKTOK ── */}
+      {/* ── FASE 2: RECAP CINEMATOGRÁFICO SINCRONIZADO CON "JVKE - her" ── */}
       {phase === 'playing' && (
         <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#000' }}>
-          {/* Barra superior tipo historias */}
+          {/* Barra de progreso dorada continua */}
           <div style={{
             position: 'fixed',
-            top: '14px',
+            top: '12px',
             left: '14px',
             right: '14px',
-            zIndex: 20,
-            display: 'flex',
-            gap: '4px',
+            height: '3px',
+            borderRadius: '999px',
+            background: 'rgba(255,255,255,0.2)',
+            zIndex: 25,
+            overflow: 'hidden',
           }}>
-            {YEAR_RECAP_SLIDES.map((_, i) => (
-              <div
-                key={i}
-                style={{
-                  flex: 1,
-                  height: '2.5px',
-                  borderRadius: '2px',
-                  background: i <= slideIndex ? '#f5e09a' : 'rgba(255,255,255,0.22)',
-                  transition: 'background 0.12s linear',
-                }}
-              />
-            ))}
+            <div style={{
+              width: `${progressPct}%`,
+              height: '100%',
+              background: 'linear-gradient(90deg, #c9a84c, #f5e09a)',
+              borderRadius: '999px',
+              transition: 'width 0.35s ease',
+            }} />
           </div>
 
-          {/* Controles */}
+          {/* Controles superiores */}
           <div style={{
             position: 'fixed',
-            top: '28px',
+            top: '24px',
             left: '14px',
             right: '14px',
-            zIndex: 25,
+            zIndex: 28,
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            gap: '8px',
           }}>
             <div style={{
               padding: '5px 12px',
               borderRadius: '999px',
-              background: 'rgba(0,0,0,0.55)',
-              border: '1px solid rgba(201,168,76,0.4)',
+              background: 'rgba(0,0,0,0.58)',
+              border: '1px solid rgba(201,168,76,0.42)',
               fontSize: '10px',
               letterSpacing: '2px',
               textTransform: 'uppercase',
               color: '#f5e09a',
+              backdropFilter: 'blur(6px)',
             }}>
               {currentSlide.label}
             </div>
 
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <button
                 onClick={toggleMute}
                 aria-label={isMuted ? 'Activar audio' : 'Silenciar audio'}
@@ -345,7 +465,7 @@ export default function YearRecap({ onComplete, onBack }) {
                   width: '34px',
                   height: '34px',
                   borderRadius: '50%',
-                  background: 'rgba(0,0,0,0.55)',
+                  background: 'rgba(0,0,0,0.58)',
                   border: '1px solid rgba(255,255,255,0.25)',
                   color: '#fff',
                   cursor: 'pointer',
@@ -355,13 +475,13 @@ export default function YearRecap({ onComplete, onBack }) {
                 {isMuted ? '🔇' : '🔊'}
               </button>
               <button
-                onClick={() => setIsPaused((p) => !p)}
+                onClick={togglePause}
                 aria-label={isPaused ? 'Reanudar' : 'Pausar'}
                 style={{
                   width: '34px',
                   height: '34px',
                   borderRadius: '50%',
-                  background: 'rgba(0,0,0,0.55)',
+                  background: 'rgba(0,0,0,0.58)',
                   border: '1px solid rgba(255,255,255,0.25)',
                   color: '#fff',
                   cursor: 'pointer',
@@ -376,7 +496,7 @@ export default function YearRecap({ onComplete, onBack }) {
                   padding: '0 12px',
                   height: '34px',
                   borderRadius: '999px',
-                  background: 'rgba(0,0,0,0.55)',
+                  background: 'rgba(0,0,0,0.58)',
                   border: '1px solid rgba(201,168,76,0.45)',
                   color: '#f5e09a',
                   fontSize: '10px',
@@ -390,84 +510,146 @@ export default function YearRecap({ onComplete, onBack }) {
             </div>
           </div>
 
+          {/* Zonas táctiles izquierda/derecha para retroceder/avanzar */}
+          <div
+            onClick={goPrevSlide}
+            aria-hidden="true"
+            style={{ position: 'fixed', top: '70px', bottom: '90px', left: 0, width: '28%', zIndex: 18, cursor: 'pointer' }}
+          />
+          <div
+            onClick={goNextSlide}
+            aria-hidden="true"
+            style={{ position: 'fixed', top: '70px', bottom: '90px', right: 0, width: '28%', zIndex: 18, cursor: 'pointer' }}
+          />
+
+          {/* Fondo difuminado sutil para fotos verticales / contain */}
+          {currentSlide.type === 'image' && (
+            <img
+              src={currentSlide.src}
+              alt=""
+              aria-hidden="true"
+              style={{
+                position: 'fixed',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'blur(26px) brightness(0.42)',
+                transform: 'scale(1.12)',
+                zIndex: 1,
+              }}
+            />
+          )}
+
           {/* Media principal */}
           {currentSlide.type === 'video' ? (
             <video
-              key={slideIndex}
+              key={`vid-${slideIndex}`}
+              ref={videoRef}
               src={currentSlide.src}
               autoPlay
               muted
               playsInline
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{
+                position: 'relative',
+                zIndex: 5,
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                background: '#000',
+              }}
             />
           ) : (
-            <>
-              {currentSlide.fit === 'contain' && (
-                <img
-                  src={currentSlide.src}
-                  alt=""
-                  aria-hidden="true"
-                  style={{
-                    position: 'fixed',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    filter: 'blur(24px) brightness(0.45)',
-                    transform: 'scale(1.1)',
-                  }}
-                />
-              )}
-              <img
-                key={slideIndex}
-                src={currentSlide.src}
-                alt={currentSlide.caption}
-                style={{
-                  position: 'relative',
-                  zIndex: 5,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: currentSlide.fit || 'cover',
-                  animation: currentSlide.fit === 'contain' ? 'recFadeUp 0.6s ease both' : 'recZoom 1.4s ease-out forwards',
-                }}
-              />
-            </>
+            <img
+              key={`img-${slideIndex}`}
+              src={currentSlide.src}
+              alt={currentSlide.caption}
+              style={{
+                position: 'relative',
+                zIndex: 5,
+                width: '100%',
+                height: '100%',
+                objectFit: currentSlide.fit || 'cover',
+                animation: currentSlide.fit === 'contain'
+                  ? 'recFadeUp 0.7s ease both'
+                  : `${motionName} ${Math.max(1.4, slideDurationSec + 0.4)}s ease-out forwards`,
+                animationPlayState: isPaused ? 'paused' : 'running',
+              }}
+            />
           )}
 
-          {/* Micro flash dorado entre fotos */}
+          {/* Destellos dorados en las diapositivas finales */}
+          {currentSlide.climax && (
+            <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 12 }}>
+              {CLIMAX_SPARKLES.map((s, idx) => (
+                <span
+                  key={idx}
+                  style={{
+                    position: 'absolute',
+                    left: s.left,
+                    top: s.top,
+                    fontSize: s.size,
+                    color: '#f5e09a',
+                    animation: `recSparkle 2.4s ${s.delay} ease-in-out infinite`,
+                  }}
+                >
+                  ✦
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Transición flash dorada */}
           <div
             key={`flash-${slideIndex}`}
             style={{
               position: 'fixed',
               inset: 0,
-              background: 'radial-gradient(circle, rgba(255,244,210,0.6), rgba(201,168,76,0.12))',
+              background: currentSlide.flash === 'fast'
+                ? 'radial-gradient(circle, rgba(255,244,210,0.6), rgba(201,168,76,0.14))'
+                : 'radial-gradient(circle, rgba(245,224,154,0.28), rgba(15,6,8,0.12))',
               pointerEvents: 'none',
-              animation: 'recFlash 0.18s ease-out forwards',
+              zIndex: 11,
+              animation: currentSlide.flash === 'fast'
+                ? 'recFlashFast 0.18s ease-out forwards'
+                : 'recFlashSoft 0.45s ease-out forwards',
             }}
           />
 
-          {/* Caption inferior */}
+          {/* Caption inferior + reloj de canción */}
           <div style={{
             position: 'fixed',
             inset: 'auto 0 0 0',
-            padding: '60px 24px 36px',
+            padding: '64px 24px 28px',
             background: 'linear-gradient(to top, rgba(9,3,6,0.92), transparent)',
             textAlign: 'center',
-            zIndex: 15,
+            zIndex: 20,
+            pointerEvents: 'none',
           }}>
             <p style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontStyle: 'italic',
-              fontSize: 'clamp(22px, 5.5vw, 32px)',
+              fontSize: 'clamp(22px, 5.5vw, 33px)',
               color: '#fff',
-              margin: '0 0 6px',
-              textShadow: '0 2px 12px rgba(0,0,0,0.8)',
+              margin: '0 0 8px',
+              textShadow: '0 2px 12px rgba(0,0,0,0.85)',
             }}>
               {currentSlide.caption}
             </p>
-            <p style={{ fontSize: '11px', letterSpacing: '3px', color: 'rgba(201,168,76,0.75)', margin: 0 }}>
-              {slideIndex + 1} / {totalSlides}
-            </p>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '10px',
+              fontSize: '11px',
+              letterSpacing: '2px',
+              color: 'rgba(245,224,154,0.8)',
+            }}>
+              <span>🎵 {YEAR_RECAP_SONG_LABEL}</span>
+              <span>·</span>
+              <span>{formatClock(audioTime)} / {formatClock(audioDuration)}</span>
+              <span>·</span>
+              <span>{slideIndex + 1}/{totalSlides}</span>
+            </div>
           </div>
         </div>
       )}

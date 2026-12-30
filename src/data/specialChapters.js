@@ -193,47 +193,84 @@ export const MONTH_9_LETTER = {
 };
 
 // =========================================================================
-// 🎆 ESPECIAL FIN DE AÑO (2026 → 2027) — RECAP ESTILO TIKTOK
+// 🎆 ESPECIAL FIN DE AÑO (2026 → 2027) — RECAP ESTILO TIKTOK CON "JVKE - her"
+// Duración de la canción: 02:52 (172s)
+// Total del recorrido: ~02:40 (160s) con TODAS las 49 fotos + 7 videos
 // (Activarlo cambiando `enableYearRecap: true` en src/config/appConfig.js)
 // =========================================================================
-export const YEAR_RECAP_AUDIO = MUSIC.songForMyLove; // REEMPLAZAR cuando agregues la canción de Año Nuevo en media.js
+export const YEAR_RECAP_AUDIO = MUSIC.jvkeHer;
+export const YEAR_RECAP_SONG_LABEL = 'JVKE — her';
 
 export const YEAR_RECAP_SLIDES = [
-  // Arranque suave
-  { type: 'image', src: PHOTOS.inicioCarroGraciosa,      label: 'Inicio 2026',  caption: 'Donde todo comenzó' },
-  { type: 'image', src: PHOTOS.inicioMiradasOjos,        label: 'Mes 1–2',      caption: 'Primeras sonrisas' },
-  { type: 'image', src: PHOTOS.campoSelfieBesito,        label: 'Mes 3–4',      caption: 'Más cerca cada día' },
-  // Ráfaga rápida estilo TikTok
-  { type: 'image', src: PHOTOS.escapadaGlampingEspejo1,  label: 'Escapada',     caption: 'Un día inolvidable' },
-  { type: 'image', src: PHOTOS.escapadaGlampingEspejo3,  label: 'Escapada',     caption: 'Risas y paz' },
-  { type: 'image', src: PHOTOS.escapadaAtardecer1,       label: 'Atardecer',    caption: 'Tú y yo' },
-  { type: 'image', src: PHOTOS.escapadaCarroBeso,        label: 'En camino',    caption: 'Besitos en el carro' },
-  { type: 'image', src: PHOTOS.escapadaCarroSonrisa,     label: 'En camino',    caption: 'Mi lugar favorito' },
-  { type: 'image', src: PHOTOS.escapadaCarroSelfie,      label: 'En camino',    caption: 'Siempre juntos' },
-  { type: 'video', src: VIDEOS.recapClipCorto,           label: 'Video',        caption: 'Un instante contigo', durationMs: 1400 },
-  { type: 'image', src: PHOTOS.escapadaMiradorBeso1,     label: 'Mirador',      caption: 'Contigo al infinito' },
-  { type: 'image', src: PHOTOS.escapadaMiradorBeso2,     label: 'Mirador',      caption: 'Mi amor' },
-  { type: 'image', src: PHOTOS.escapadaMiradorAbrazo,    label: 'Mirador',      caption: 'Mi equipo' },
-  { type: 'image', src: PHOTOS.escapadaBrindis,          label: 'Brindis',      caption: 'Por nosotros 🥂' },
-  { type: 'image', src: PHOTOS.dicNavidadOso1,           label: 'Diciembre',    caption: 'Luces de Navidad' },
-  { type: 'image', src: PHOTOS.dicNavidadOso2,           label: 'Diciembre',    caption: 'Noche mágica' },
-  { type: 'image', src: PHOTOS.dicNavidadTunel,          label: 'Diciembre',    caption: 'Brillando juntos' },
-  { type: 'image', src: PHOTOS.dicNavidadArco1,          label: 'Diciembre',    caption: 'Bajo las luces' },
-  { type: 'image', src: PHOTOS.dicNavidadArco2,          label: 'Diciembre',    caption: 'Contigo todo brilla' },
-  { type: 'image', src: PHOTOS.dicNavidadArcoBeso,       label: 'Diciembre',    caption: 'Mi princesa' },
-  { type: 'image', src: PHOTOS.dicNavidadArbolArriba,    label: 'Diciembre',    caption: 'Noches bonitas' },
-  { type: 'image', src: PHOTOS.dicNavidadLuces1,         label: 'Diciembre',    caption: 'Paseos nocturnos' },
-  { type: 'image', src: PHOTOS.dicNavidadLuces2,         label: 'Diciembre',    caption: 'Me encantas' },
-  { type: 'image', src: PHOTOS.dicNavidadArbol1,         label: 'Diciembre',    caption: 'Nuestro árbol' },
-  { type: 'image', src: PHOTOS.dicNavidadArbol2,         label: 'Diciembre',    caption: 'Más meses juntos' },
-  { type: 'image', src: PHOTOS.dicAbrazados,             label: 'Diciembre',    caption: 'Abrazaditos' },
-  { type: 'image', src: PHOTOS.dicNavidadSonrisas,       label: 'Diciembre',    caption: 'Tu sonrisa' },
-  { type: 'image', src: PHOTOS.dicCumple1,               label: 'Mi cumple',    caption: 'Celebrando mi cumple contigo 🎂' },
-  { type: 'image', src: PHOTOS.dicCumple2,               label: 'Mi cumple',    caption: 'Gracias por hacerlo tan especial' },
-  { type: 'video', src: VIDEOS.recapClipDestacado,       label: 'Video',        caption: 'Nuestro 2026 en movimiento', durationMs: 3200 },
-  // Cierre emotivo y lento
-  { type: 'image', src: PHOTOS.escapadaBrindis,          label: 'Brindis 2027', caption: 'Por todo lo que viene' },
-  { type: 'image', src: PHOTOS.dicPostalNavidad,         label: '2026 → 2027',  caption: 'Feliz Navidad y Feliz Año Nuevo ❤️', fit: 'contain' },
+  // ── Acto 1: Intro suave y nostálgico (~21s) ──
+  { type: 'image', src: PHOTOS.inicioCarroGraciosa,      label: 'Inicio 2026',  caption: 'Así empezó todo…',                  durationMs: 3600, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.inicioMiradasOjos,        label: 'Inicio 2026',  caption: 'Esas miradas que lo cambiaron todo', durationMs: 3200, motion: 'pan-left' },
+  { type: 'image', src: PHOTOS.detalleOjosRecorte,       label: 'Inicio 2026',  caption: 'Tus ojitos',                        durationMs: 3000, motion: 'zoom-out' },
+  { type: 'image', src: PHOTOS.inicioBuzoMorado,         label: 'Primeros días', caption: 'Primeras fotos juntos',            durationMs: 3200, motion: 'pan-right' },
+  { type: 'image', src: PHOTOS.inicioCollageImportante,  label: 'Primeros días', caption: 'Desde el inicio fuiste importante', durationMs: 3400, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.inicioBlancoNegro,        label: 'Mi paz',       caption: 'Contigo todo se siente en calma',   durationMs: 3400, motion: 'zoom-out' },
+
+  // ── Acto 2: Tardes y Día de campo (~30s) ──
+  { type: 'image', src: PHOTOS.inicioTardeVerde,         label: 'Tardes',       caption: 'Momentos sencillos, recuerdos eternos', durationMs: 2600, motion: 'pan-left' },
+  { type: 'image', src: PHOTOS.inicioTardeCalida,        label: 'Tardes',       caption: 'Tu carita y tu luz',                durationMs: 2600, motion: 'zoom-in' },
+  { type: 'video', src: VIDEOS.recuerdo01,               label: 'Recuerdo',     caption: 'Un pedacito de nosotros',           durationMs: 4200 },
+  { type: 'image', src: PHOTOS.campoSelfieBesito,        label: 'Día de campo', caption: 'Aventuras juntos',                  durationMs: 2400, motion: 'pan-right' },
+  { type: 'image', src: PHOTOS.campoSonriendoCerca,      label: 'Día de campo', caption: 'Risas que nunca olvido',            durationMs: 2200, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.campoAcostados,           label: 'Día de campo', caption: 'El tiempo vuela contigo',           durationMs: 2400, motion: 'pan-left' },
+  { type: 'image', src: PHOTOS.campoAbrazadosSombra,     label: 'Día de campo', caption: 'Mi lugar seguro',                   durationMs: 2400, motion: 'zoom-out' },
+  { type: 'image', src: PHOTOS.campoJuntosPasto,         label: 'Día de campo', caption: 'Siempre a tu lado',                 durationMs: 2200, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.campoChaquetaCafe,        label: 'Día de campo', caption: 'Mi persona favorita',               durationMs: 2200, motion: 'pan-right' },
+  { type: 'image', src: PHOTOS.campoBesoMejilla,         label: 'Día de campo', caption: 'Un besito más',                     durationMs: 2400, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.detalleJuntosCampo,       label: 'Día de campo', caption: 'Qué bien nos vemos juntos',         durationMs: 2600, motion: 'zoom-out' },
+  { type: 'video', src: VIDEOS.recuerdo02,               label: 'Recuerdo',     caption: 'Más sonrisas contigo',              durationMs: 4200 },
+
+  // ── Acto 3: Noche especial / Gala (~14s) ──
+  { type: 'image', src: PHOTOS.galaSelfieJuntos,         label: 'Noche especial', caption: 'Esa noche inolvidable',           durationMs: 2400, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.galaCorbatinMenta,        label: 'Noche especial', caption: 'Qué hermosa te veías',            durationMs: 2800, motion: 'pan-left' },
+  { type: 'image', src: PHOTOS.galaSonriendo,            label: 'Noche especial', caption: 'Mi pareja favorita',              durationMs: 2400, motion: 'zoom-out' },
+  { type: 'image', src: PHOTOS.galaAbrazados,            label: 'Noche especial', caption: 'Contigo todo brilla más',         durationMs: 2600, motion: 'zoom-in' },
+  { type: 'video', src: VIDEOS.recapClipCorto,           label: 'Clip',           caption: 'Un segundo contigo',              durationMs: 2800 },
+
+  // ── Acto 4: Escapada + ráfaga TikTok (~31s) ──
+  { type: 'image', src: PHOTOS.escapadaGlampingEspejo1,  label: 'Escapada',     caption: 'Un día espectacular',               durationMs: 2200, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.escapadaGlampingEspejo2,  label: 'Escapada',     caption: 'Solo tú y yo',                      durationMs: 1800, motion: 'pan-right', flash: 'fast' },
+  { type: 'image', src: PHOTOS.escapadaGlampingEspejo3,  label: 'Escapada',     caption: 'Risas y tranquilidad',              durationMs: 1800, motion: 'zoom-out',  flash: 'fast' },
+  { type: 'video', src: VIDEOS.recuerdo03,               label: 'Recuerdo',     caption: 'Momentos que se quedan',            durationMs: 4000 },
+  { type: 'image', src: PHOTOS.escapadaAtardecer1,       label: 'Atardecer',    caption: 'Atardeceres contigo',               durationMs: 2200, motion: 'pan-left' },
+  { type: 'image', src: PHOTOS.escapadaAtardecer2,       label: 'Atardecer',    caption: 'Tu mirada al caer la noche',        durationMs: 2200, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.escapadaCarroBeso,        label: 'En camino',    caption: 'Besitos en el carro',               durationMs: 1100, motion: 'zoom-in',   flash: 'fast' },
+  { type: 'image', src: PHOTOS.escapadaCarroSonrisa,     label: 'En camino',    caption: 'Tu sonrisa',                        durationMs: 1100, motion: 'pan-right', flash: 'fast' },
+  { type: 'image', src: PHOTOS.escapadaCarroSelfie,      label: 'En camino',    caption: 'Cualquier camino contigo',          durationMs: 1100, motion: 'zoom-out',  flash: 'fast' },
+  { type: 'video', src: VIDEOS.recuerdo04,               label: 'Recuerdo',     caption: 'Aventuras sin fin',                 durationMs: 3800 },
+  { type: 'image', src: PHOTOS.escapadaMiradorBeso1,     label: 'Mirador',      caption: 'Nuestro mirador',                   durationMs: 1400, motion: 'zoom-in',   flash: 'fast' },
+  { type: 'image', src: PHOTOS.escapadaMiradorBeso2,     label: 'Mirador',      caption: 'Te amo demasiado',                  durationMs: 1400, motion: 'pan-left',  flash: 'fast' },
+  { type: 'image', src: PHOTOS.escapadaMiradorAbrazo,    label: 'Mirador',      caption: 'El mejor equipo',                   durationMs: 2200, motion: 'zoom-out' },
+  { type: 'image', src: PHOTOS.escapadaBrindis,          label: 'Brindis',      caption: 'Por muchos años más 🥂',            durationMs: 2800, motion: 'zoom-in' },
+
+  // ── Acto 5: Diciembre — Luces, Cumpleaños y Video destacado (~44s) ──
+  { type: 'image', src: PHOTOS.dicNavidadLuces1,         label: 'Diciembre',    caption: 'Luces de Navidad contigo',          durationMs: 1900, motion: 'pan-right' },
+  { type: 'image', src: PHOTOS.dicNavidadLuces2,         label: 'Diciembre',    caption: 'Paseos nocturnos',                  durationMs: 1500, motion: 'zoom-in',   flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadOso1,           label: 'Diciembre',    caption: 'Noche mágica',                      durationMs: 1600, motion: 'pan-left',  flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadOso2,           label: 'Diciembre',    caption: 'Brillando juntos',                  durationMs: 1500, motion: 'zoom-out',  flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadTunel,          label: 'Diciembre',    caption: 'Túnel de luces',                    durationMs: 1900, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.dicNavidadArco1,          label: 'Diciembre',    caption: 'Bajo los arcos',                    durationMs: 1400, motion: 'pan-right', flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadArco2,          label: 'Diciembre',    caption: 'Me encantas',                       durationMs: 1400, motion: 'zoom-in',   flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadArcoBeso,       label: 'Diciembre',    caption: 'Mi princesa hermosa',               durationMs: 2400, motion: 'zoom-out' },
+  { type: 'image', src: PHOTOS.dicNavidadArbolArriba,    label: 'Diciembre',    caption: 'Navidad a tu lado',                 durationMs: 1600, motion: 'pan-left',  flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadArbol1,         label: 'Diciembre',    caption: 'Nuestro árbol',                     durationMs: 1500, motion: 'zoom-in',   flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicNavidadArbol2,         label: 'Diciembre',    caption: 'Qué bonito diciembre',              durationMs: 1500, motion: 'pan-right', flash: 'fast' },
+  { type: 'image', src: PHOTOS.dicAbrazados,             label: 'Diciembre',    caption: 'Abrazaditos siempre',               durationMs: 2400, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.dicNavidadSonrisas,       label: 'Diciembre',    caption: 'Tu sonrisa lo es todo',             durationMs: 2200, motion: 'zoom-out' },
+  { type: 'video', src: VIDEOS.recuerdo05,               label: 'Recuerdo',     caption: 'Todo lo que vivimos este año',      durationMs: 5200 },
+  { type: 'image', src: PHOTOS.dicCumple1,               label: 'Mi cumple',    caption: 'Celebrando mi cumple contigo 🎂',   durationMs: 2600, motion: 'zoom-in' },
+  { type: 'image', src: PHOTOS.dicCumple2,               label: 'Mi cumple',    caption: 'Gracias por hacerlo inolvidable',   durationMs: 2200, motion: 'pan-left' },
+  { type: 'image', src: PHOTOS.dicCumple3,               label: 'Mi cumple',    caption: 'El mejor regalo fuiste tú',         durationMs: 2400, motion: 'zoom-out' },
+  { type: 'video', src: VIDEOS.recapClipDestacado,       label: '2026',         caption: 'Nuestro 2026 en movimiento',        durationMs: 6500 },
+
+  // ── Acto 6: Clímax lento y despedida del año (~17s) ──
+  { type: 'image', src: PHOTOS.escapadaMiradorBeso1,     label: 'Siempre',      caption: 'Gracias por existir en mi vida',    durationMs: 3600, motion: 'zoom-in',  climax: true },
+  { type: 'image', src: PHOTOS.escapadaBrindis,          label: 'Brindis 2027', caption: 'Por todo lo que viene juntos 🥂',   durationMs: 3800, motion: 'zoom-out', climax: true },
+  { type: 'image', src: PHOTOS.dicPostalNavidad,         label: '2026 → 2027',  caption: 'Feliz Año Nuevo, mi amor ❤️',       durationMs: 6200, fit: 'contain',  climax: true },
 ];
 
 export const NEW_YEAR_WISHES = [

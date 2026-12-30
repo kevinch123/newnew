@@ -81,6 +81,7 @@ import recapClipDestacado from '../assets/videos/recap-clip-destacado.mp4';
 // ── Música ──
 import teRegalo from '../assets/music/te-regalo-carla-morrison.mp3';
 import songForMyLove from '../assets/music/song-for-my-love.mp3';
+import jvkeHer from '../assets/music/jvke-her.mp3';
 
 export const PHOTOS = {
   inicioCarroGraciosa,
@@ -152,4 +153,5 @@ export const VIDEOS = {
 export const MUSIC = {
   teRegalo,
   songForMyLove,
+  jvkeHer,
 };

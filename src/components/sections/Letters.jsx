@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import BackButton from '../ui/BackButton';
 import LetterDisplay from './LetterDisplay';
-import { MONTH_8_LETTER, MONTH_9_LETTER } from '../../data/specialChapters';
+import { APP_CONFIG } from '../../config/appConfig';
+import { MONTHS_DATA } from '../../data/months';
+import { MONTH_8_LETTER, MONTH_9_LETTER, NEW_YEAR_LETTER } from '../../data/specialChapters';
 
 function Letters({ onBack }) {
   const [selectedLetter, setSelectedLetter] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('todas');
   const particlesRef = useRef(null);
 
   useEffect(() => {
@@ -44,12 +47,49 @@ function Letters({ onBack }) {
     }
   }, []);
 
+  // Meses con carta larga dedicada (evita duplicar los ya incluidos abajo)
+  const MONTHS_WITH_DEDICATED_LETTER = new Set([6, 7, 8, 9]);
+
+  // Cartas sincronizadas automáticamente desde src/data/months.js (Mes 1–5 y futuros Mes 10+)
+  const autoMonthLetters = MONTHS_DATA
+    .filter((m) => m.status !== 'locked' && m.message && !MONTHS_WITH_DEDICATED_LETTER.has(m.num))
+    .sort((a, b) => b.num - a.num)
+    .map((m) => ({
+      id: `mes-${m.num}`,
+      title: m.title,
+      date: `Mes ${m.num}`,
+      category: 'meses',
+      preview: m.message,
+      content: m.message,
+      icon: m.icon,
+      author: APP_CONFIG.shortAuthor,
+      accent: m.accent || 'rgba(201,168,76,0.6)',
+      accentSoft: m.accentSoft || 'rgba(201,168,76,0.12)',
+    }));
+
+  const newYearCard = APP_CONFIG.features.enableYearRecap
+    ? [{
+        id: 'anio-nuevo-2027',
+        title: NEW_YEAR_LETTER.title,
+        date: 'Fin de Año',
+        category: 'especiales',
+        preview: NEW_YEAR_LETTER.message,
+        content: NEW_YEAR_LETTER.message,
+        icon: '🥂',
+        author: NEW_YEAR_LETTER.author,
+        accent: 'rgba(201,168,76,0.7)',
+        accentSoft: 'rgba(201,168,76,0.14)',
+      }]
+    : [];
+
   const letters = [
+    ...newYearCard,
     {
       id: 10,
       title: MONTH_9_LETTER.title,
       date: "Mes 9",
-      preview: "Llegamos a los 9 meses y encima en una época tan especial como diciembre...",
+      category: 'meses',
+      preview: "Ya son nueve meses juntos y además cerrando un diciembre inolvidable...",
       content: MONTH_9_LETTER.message,
       icon: "🌟",
       author: MONTH_9_LETTER.author,
@@ -60,7 +100,8 @@ function Letters({ onBack }) {
       id: 9,
       title: MONTH_8_LETTER.title,
       date: "Mes 8",
-      preview: "Gracias por estos 8 meses que llevamos juntos. Honestamente ya no me miro sin ti...",
+      category: 'meses',
+      preview: "Ocho meses contigo y cada uno me ha dado más motivos para quererte...",
       content: MONTH_8_LETTER.message,
       icon: "🃏",
       author: MONTH_8_LETTER.author,
@@ -71,6 +112,7 @@ function Letters({ onBack }) {
       id: 8,
       title: "Felices 7 Meses",
       date: "Mes 7",
+      category: 'meses',
       preview: "Hoy cumplimos 7 meses, mi vida. Parece increíble lo rápido que pasa el tiempo cuando soy tan feliz a tu lado...",
       content: `Mi niña hermosa,
 
@@ -92,6 +134,7 @@ Vamos por muchísimos meses y aventuras más juntos.`,
       id: 7,
       title: "Felices 6 Meses",
       date: "Mes 6",
+      category: 'meses',
       preview: "¡Medio año ya! El tiempo que hemos compartido ha sido el mejor de todos...",
       content: `¡Felices 6 meses, mi amor!
 
@@ -109,6 +152,7 @@ Espero que sigamos creando muchos más momentos, viviendo muchos meses más y di
       id: 6,
       title: "Mi Amor Hermosa",
       date: "Mes 6",
+      category: 'especiales',
       preview: "Quería tomarme un segundo para decirte lo mucho que significas para mí y lo especial que eres...",
       content: `Mi amor hermosa,
 
@@ -126,6 +170,7 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
       id: 1,
       title: "Para esa nena linda",
       date: "----",
+      category: 'especiales',
       preview: "He vivido muchas cosas, pero contigo han sido de las mejores...",
       content: `He vivido muchas cosas, pero contigo han sido de las mejores.
             Sin darme cuenta, te fuiste volviendo alguien muy especial para mí.
@@ -143,6 +188,7 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
       id: 2,
       title: "Días y más días",
       date: "----",
+      category: 'especiales',
       preview: "Pasa el tiempo demasiado rápido cuando estoy contigo...",
       content: `Pasa el tiempo demasiado rápido cuando estoy contigo.
             Lo disfruto mucho, pero siempre siento que hace falta un poco más.
@@ -164,6 +210,7 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
       id: 3,
       title: "Simplemente Gracias",
       date: "Hoy",
+      category: 'especiales',
       preview: "A veces no te digo todo lo que siento por ti...",
       content: `A veces no te digo todo lo que siento por ti, y por eso te escribo esto hoy. Simplemente para recordarte que eres increíble, inteligente, hermosa y capaz de lograr todo lo que te propongas.
 
@@ -178,6 +225,7 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
       id: 4,
       title: "Te Quiero Mucho",
       date: "Hoy",
+      category: 'especiales',
       preview: "Amor, no sé si te canses de escucharlo una y mil veces...",
       content: `Amor, no sé si te canses de escucharlo una y mil veces. Y no me molesta repetirlo una y mil veces: eres lo mejor de mi vida. Te quiero mucho, gracias por estar y por ser una persona muy linda.
 
@@ -194,6 +242,7 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
       id: 5,
       title: "La Luz de Mis Ojos",
       date: "Hoy",
+      category: 'especiales',
       preview: "Quiero que sepas que me enamoré de tu esencia...",
       content: `Quiero que sepas que me enamoré de tu esencia, de esa forma tan tuya de ser que llamó mi atención desde el principio. Te sentí tan diferente a lo común, y aunque había cosas que no me convencian, dentro de mí empezó a crecer un sentimiento hacia ti, algo que no quería volver a sentir… pero de la nada apareció.
 
@@ -206,6 +255,17 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
       accent: 'rgba(201,168,76,0.6)',
       accentSoft: 'rgba(201,168,76,0.12)',
     },
+    ...autoMonthLetters,
+  ];
+
+  const visibleLetters = activeFilter === 'todas'
+    ? letters
+    : letters.filter((l) => l.category === activeFilter);
+
+  const FILTERS = [
+    { key: 'todas', label: `Todas (${letters.length})` },
+    { key: 'meses', label: `Por mes (${letters.filter((l) => l.category === 'meses').length})` },
+    { key: 'especiales', label: `Especiales (${letters.filter((l) => l.category === 'especiales').length})` },
   ];
 
   const goldText = {
@@ -253,7 +313,7 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
         {/* Header */}
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          marginBottom: '56px',
+          marginBottom: '26px',
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? 'translateY(0)' : 'translateY(16px)',
           transition: 'all 0.7s ease',
@@ -281,13 +341,46 @@ Quiero que sepas que siempre me tendrás para ti y que siempre estaré para apoy
           <div style={{ width: '80px', flexShrink: 0 }} />
         </div>
 
+        {/* Filtros */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: '8px',
+          marginBottom: '36px',
+        }}>
+          {FILTERS.map((f) => {
+            const isActive = activeFilter === f.key;
+            return (
+              <button
+                key={f.key}
+                onClick={() => setActiveFilter(f.key)}
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  border: isActive ? '1px solid #f5e09a' : '1px solid rgba(201,168,76,0.28)',
+                  background: isActive ? 'rgba(201,168,76,0.2)' : 'rgba(255,255,255,0.03)',
+                  color: isActive ? '#f5e09a' : 'rgba(255,255,255,0.65)',
+                  fontFamily: "'Jost', sans-serif",
+                  fontSize: '12px',
+                  letterSpacing: '0.5px',
+                  cursor: 'pointer',
+                  transition: 'all 0.25s ease',
+                }}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Grid de cartas */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
           gap: '20px',
         }}>
-          {letters.map((letter, index) => (
+          {visibleLetters.map((letter, index) => (
             <LetterCard
               key={letter.id}
               letter={letter}

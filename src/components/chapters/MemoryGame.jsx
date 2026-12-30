@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MEMORY_PAIRS, MONTH_8_LETTER } from '../data/specialChapters';
+import { MEMORY_PAIRS, MONTH_8_LETTER } from '../../data/specialChapters';
 
 const MEMORY_CSS = `
   @keyframes memFadeUp {

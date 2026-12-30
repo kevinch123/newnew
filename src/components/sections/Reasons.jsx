@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import BackButton from './ui/BackButton';
+import BackButton from '../ui/BackButton';
 
 const REASONS_CSS = `
   @keyframes heartbeat {

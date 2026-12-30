@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import BackButton from './ui/BackButton';
+import BackButton from '../ui/BackButton';
 import LetterDisplay from './LetterDisplay';
-import { MONTH_8_LETTER, MONTH_9_LETTER } from '../data/specialChapters';
+import { MONTH_8_LETTER, MONTH_9_LETTER } from '../../data/specialChapters';
 
 function Letters({ onBack }) {
   const [selectedLetter, setSelectedLetter] = useState(null);

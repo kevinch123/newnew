@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import BackButton from './ui/BackButton';
+import BackButton from '../ui/BackButton';
 
 const MEMORIES_CSS = `
   @keyframes fadeUp {

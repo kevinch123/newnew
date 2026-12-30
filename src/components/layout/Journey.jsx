@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import BackButton from './ui/BackButton';
+import BackButton from '../ui/BackButton';
 
 const JOURNEY_CSS = `
   @keyframes drawLine {

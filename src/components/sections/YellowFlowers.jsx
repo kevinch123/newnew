@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import './YellowFlowers.css';
-import BackButton from './ui/BackButton';
+import BackButton from '../ui/BackButton';
 
 export default function YellowFlowers({ onBack }) {
   const [isLoaded, setIsLoaded] = useState(false);

@@ -4,7 +4,7 @@ import {
   YEAR_RECAP_AUDIO,
   NEW_YEAR_WISHES,
   NEW_YEAR_LETTER,
-} from '../data/specialChapters';
+} from '../../data/specialChapters';
 
 const RECAP_CSS = `
   @keyframes recFadeUp {

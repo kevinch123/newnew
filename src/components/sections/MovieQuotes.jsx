@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import BackButton from './ui/BackButton';
+import BackButton from '../ui/BackButton';
 
 const MOVIE_QUOTES_CSS = `
   @keyframes fadeUp {
@@ -159,7 +159,7 @@ const QUOTES_DATA = [
     movie: 'My Little Pony',
     quote: '"En mí como una canción estás."',
     image: '/images/my.jpg',
-    audio: '/audio/En Mi Como Una Canción Estás [Letra]💛 [WdEAflchBa8].mp3'
+    audio: '/audio/en-mi-cancion-estas.mp3'
   },
   {
     id: 2,
@@ -167,7 +167,7 @@ const QUOTES_DATA = [
     movie: 'Shrek',
     quote: '"Una vida junto a ti, es todo lo que pueda desear."',
     image: '/images/gato.jpg',
-    audio: '/audio/una vida junto a ti es todo lo que puedo desear 🎧❤️🎶 [3XKGHw8sWRA].mp3'
+    audio: '/audio/una-vida-junto-a-ti.mp3'
   },
   {
     id: 3,
@@ -175,7 +175,7 @@ const QUOTES_DATA = [
     movie: 'Hotel Transylvania',
     quote: '"Eres mi click."',
     image: '/images/hotel.jpg',
-    audio: '/audio/La canción de Mavis y Johnny Zing _ Hotel Transylvania _ Clip en Español [L_5ANkJIr-c].mp3'
+    audio: '/audio/mavis-johnny-zing.mp3'
   },
   {
     id: 4,
@@ -183,7 +183,7 @@ const QUOTES_DATA = [
     movie: 'Enredados',
     quote: '"Y de pronto todo se ve diferente, ahora que te veo."',
     image: '/images/enredados.png',
-    audio: '/audio/Veo en Ti la Luz letra [psmqRPokuic].mp3'
+    audio: '/audio/veo-en-ti-la-luz.mp3'
   },
   {
     id: 5,
@@ -191,7 +191,7 @@ const QUOTES_DATA = [
     movie: 'Tarzán',
     quote: '"En mi corazón tú vivirás, desde hoy será y para siempre, amor."',
     image: '/images/tarzan.jpg',
-    audio: '/audio/Tarzán - En Mi Corazón Vivirás (By_ Phil Collins) (Letra) [zGGUekR0p6E].mp3'
+    audio: '/audio/tarzan-en-mi-corazon.mp3'
   }
 ];
 

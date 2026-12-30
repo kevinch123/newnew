@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import songFile from '../assets/music/Carla Morrison Te Regalo (official video).mp3';
+import { MUSIC } from '../../data/media';
 
 /**
  * 🎵 COMPONENTE PRINCIPAL: MusicPlayer
@@ -313,7 +313,7 @@ function MusicPlayer() {
                     {/* ELEMENTO DE AUDIO */}
                     <audio
                         ref={audioRef}
-                        src={songFile}
+                        src={MUSIC.teRegalo}
                         onTimeUpdate={handleTimeUpdate}
                         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
                         onEnded={() => setIsPlaying(false)}

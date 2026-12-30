@@ -1,9 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import puzzle1 from '../assets/photosPuzzle/foto1.jpeg';
-import puzzle2 from '../assets/photosPuzzle/foto2.jpeg';
-import puzzle3 from '../assets/photosPuzzle/foto3.jpeg';
-import puzzle4 from '../assets/photosPuzzle/foto4.jpeg';
-import songAudio from '../assets/music/Carla Morrison Te Regalo (official video).mp3';
+import { PHOTOS, MUSIC } from '../../data/media';
 
 const PUZZLE_CSS = `
   @keyframes popIn {
@@ -54,7 +50,7 @@ const PUZZLE_CSS = `
 const PUZZLE_LEVELS = [
   {
     level: 1,
-    image: puzzle1,
+    image: PHOTOS.galaSelfieJuntos,
     title: 'Recuerdo 1 de 4',
     subtitle: 'Nuestras Primeras Sonrisas',
     noteTitle: '✨ Tu Sonrisa Ilumina Todo',
@@ -62,7 +58,7 @@ const PUZZLE_LEVELS = [
   },
   {
     level: 2,
-    image: puzzle2,
+    image: PHOTOS.galaCorbatinMenta,
     title: 'Recuerdo 2 de 4',
     subtitle: 'Nuestra Complicidad',
     noteTitle: '💖 El Mejor Equipo',
@@ -70,7 +66,7 @@ const PUZZLE_LEVELS = [
   },
   {
     level: 3,
-    image: puzzle3,
+    image: PHOTOS.galaSonriendo,
     title: 'Recuerdo 3 de 4',
     subtitle: 'Mi Lugar Seguro',
     noteTitle: '🌸 Mi Paz y Mi Alegría',
@@ -78,7 +74,7 @@ const PUZZLE_LEVELS = [
   },
   {
     level: 4,
-    image: puzzle4,
+    image: PHOTOS.galaAbrazados,
     title: 'Recuerdo 4 de 4',
     subtitle: '7 Meses Juntos',
     noteTitle: '🎉 ¡Completaste Nuestra Historia!',
@@ -238,7 +234,7 @@ export default function PuzzleGame({ onComplete, onNext, onOpenLetter, nextLabel
       overflowX: 'hidden',
     }}>
       {/* Audio romántico para el nivel final */}
-      <audio ref={audioRef} src={songAudio} loop preload="auto" />
+      <audio ref={audioRef} src={MUSIC.teRegalo} loop preload="auto" />
 
       {/* Fondo con atmósfera romántica */}
       <div style={{

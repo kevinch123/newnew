@@ -1,21 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import BackButton from './ui/BackButton';
-
-import foto1 from '../assets/photos/foto1.jpg';
-import foto2 from '../assets/photos/foto2.jpeg';
-import foto3 from '../assets/photos/foto3.jpeg';
-import foto4 from '../assets/photos/foto4.jpeg';
-import foto5 from '../assets/photos/foto5.jpeg';
-import foto6 from '../assets/photos/foto6.jpeg';
-import foto7 from '../assets/photos/foto7.jpeg';
-import foto8 from '../assets/photos/foto8.jpeg';
-import foto9 from '../assets/photos/foto9.jpeg';
-import foto10 from '../assets/photos/foto10.jpeg';
-import foto11 from '../assets/photos/foto11.jpeg';
-import foto12 from '../assets/photos/foto12.jpeg';
-import foto13 from '../assets/photos/foto13.jpeg';
-import foto14 from '../assets/photos/foto14.jpeg';
-import foto15 from '../assets/photos/foto15.jpeg';
+import BackButton from '../ui/BackButton';
+import { PHOTOS } from '../../data/media';
 
 // ============================================================
 // Rotaciones alternas para que se vean como fotos reales
@@ -24,21 +9,21 @@ import foto15 from '../assets/photos/foto15.jpeg';
 const ROTACIONES = [-2, 1.5, -1, 2.5, -1.8, 1, -2.5, 1.2, -0.8, 2, -1.5, 0.8, -2, 1.8, -1.2];
 
 const photos = [
-  { image: foto1,  text: 'Tú y Yo ❤️' },
-  { image: foto2,  text: 'Nuestro día ✨' },
-  { image: foto3,  text: 'Momentos felices 🌸' },
-  { image: foto4,  text: 'Recuerdos inolvidables 🌟' },
-  { image: foto5,  text: 'Aventuras juntos 🚀' },
-  { image: foto6,  text: 'Risas compartidas 😂' },
-  { image: foto7,  text: 'Nuestro amor 💕' },
-  { image: foto8,  text: 'Momentos especiales 🕊️' },
-  { image: foto9,  text: 'Viajes inolvidables 🌍' },
-  { image: foto10, text: 'Juntos siempre 👫' },
-  { image: foto11, text: 'Celebraciones memorables 🎉' },
-  { image: foto12, text: 'Nuestros sueños 💭' },
-  { image: foto13, text: 'Risas y sonrisas 😄' },
-  { image: foto14, text: 'Amor verdadero ❤️' },
-  { image: foto15, text: 'Nuestro camino juntos 🚶‍♂️🚶‍♀️' },
+  { image: PHOTOS.inicioCarroGraciosa,      text: 'Tú y Yo ❤️' },
+  { image: PHOTOS.inicioMiradasOjos,        text: 'Nuestro día ✨' },
+  { image: PHOTOS.inicioBuzoMorado,         text: 'Momentos felices 🌸' },
+  { image: PHOTOS.inicioCollageImportante,  text: 'Recuerdos inolvidables 🌟' },
+  { image: PHOTOS.campoSelfieBesito,        text: 'Aventuras juntos 🚀' },
+  { image: PHOTOS.campoSonriendoCerca,      text: 'Risas compartidas 😂' },
+  { image: PHOTOS.campoAcostados,           text: 'Nuestro amor 💕' },
+  { image: PHOTOS.campoAbrazadosSombra,     text: 'Momentos especiales 🕊️' },
+  { image: PHOTOS.campoJuntosPasto,         text: 'Viajes inolvidables 🌍' },
+  { image: PHOTOS.campoChaquetaCafe,        text: 'Juntos siempre 👫' },
+  { image: PHOTOS.inicioBlancoNegro,        text: 'Celebraciones memorables 🎉' },
+  { image: PHOTOS.campoBesoMejilla,         text: 'Nuestros sueños 💭' },
+  { image: PHOTOS.detalleJuntosCampo,       text: 'Risas y sonrisas 😄' },
+  { image: PHOTOS.inicioTardeVerde,         text: 'Amor verdadero ❤️' },
+  { image: PHOTOS.inicioTardeCalida,        text: 'Nuestro camino juntos 🚶‍♂️🚶‍♀️' },
 ];
 
 // ============================================================

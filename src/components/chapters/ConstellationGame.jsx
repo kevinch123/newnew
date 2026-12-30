@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { CONSTELLATION_STARS, MONTH_9_LETTER } from '../data/specialChapters';
+import { CONSTELLATION_STARS, MONTH_9_LETTER } from '../../data/specialChapters';
 
 const CONSTELLATION_CSS = `
   @keyframes conTwinkle {

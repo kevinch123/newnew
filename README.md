@@ -1,16 +1,50 @@
-# React + Vite
+# Para Mi Amor 💖
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web interactiva hecha con **React 19 + Vite 7 + Tailwind CSS** para celebrar cada mes juntos.
 
-Currently, two official plugins are available:
+## Estructura del proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```text
+src/
+├── App.jsx                 # Navegación entre capítulos y menú principal
+├── main.jsx                # Punto de entrada de React
+├── index.css               # Estilos globales y Tailwind
+├── config/
+│   └── appConfig.js        # Opciones globales y feature flags (ej. enableYearRecap)
+├── data/
+│   ├── media.js            # Catálogo único de imports (PHOTOS, VIDEOS, MUSIC)
+│   └── specialChapters.js  # Contenido de Mes 7, Mes 8, Mes 9 y Fin de Año
+├── assets/
+│   ├── photos/             # Todas las fotos con nombres descriptivos
+│   ├── videos/             # Videos cortos y recuerdos
+│   └── music/              # Canciones importadas por Vite
+└── components/
+    ├── ui/                 # Componentes reutilizables (BackButton)
+    ├── layout/             # Menús principales (Home, Journey, Memories)
+    ├── chapters/           # Dinámicas mensuales (Scratch, Puzzle, Memory, Constellation, YearRecap)
+    └── sections/           # Secciones fijas (Letters, Photos, Months, MusicPlayer, Reasons, etc.)
+```
 
-## React Compiler
+En `public/` viven los recursos estáticos de películas (`public/images/` y `public/audio/`), todos con nombres limpios sin espacios ni emojis.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Convención de nombres en `src/assets/photos/`
+- `inicio-*` — Primeras fotos juntos
+- `campo-*` — Paseo de día de campo
+- `detalle-*` — Recortes especiales
+- `gala-*` — Noche especial / formal
+- `escapada-*` — Glamping, carro, mirador y brindis
+- `dic-*` — Diciembre (cumpleaños, luces de Navidad y postal)
 
-## Expanding the ESLint configuration
+## Cómo agregar un nuevo mes
+1. Guarda las fotos optimizadas en `src/assets/photos/` usando un prefijo claro (ej. `mes10-*.jpg`).
+2. Agrégalas a `src/data/media.js` dentro de `PHOTOS`.
+3. Actualiza `src/data/specialChapters.js`, desbloquea el mes en `src/components/sections/Months.jsx` y añade la carta en `src/components/sections/Letters.jsx`.
+4. Para activar el **Especial Fin de Año**, cambia `enableYearRecap: true` en `src/config/appConfig.js` (y reemplaza `YEAR_RECAP_AUDIO` cuando tengas la canción).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Comandos
+```bash
+npm run dev      # Desarrollo local
+npm run lint     # Validar ESLint
+npm run build    # Compilar versión de producción
+npm run preview  # Probar el build local
+```

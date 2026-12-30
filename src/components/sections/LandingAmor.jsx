@@ -1,22 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import BackButton from './ui/BackButton';
-import cancion from '../assets/music/SongForMyLove.mp3';
-
-import foto1 from '../assets/photos/foto1.jpg';
-import foto2 from '../assets/photos/foto2.jpeg';
-import foto3 from '../assets/photos/foto3.jpeg';
-import foto4 from '../assets/photos/foto4.jpeg';
-import foto5 from '../assets/photos/foto5.jpeg';
-import foto6 from '../assets/photos/foto6.jpeg';
-import foto7 from '../assets/photos/foto7.jpeg';
-import foto8 from '../assets/photos/foto8.jpeg';
-import foto9 from '../assets/photos/foto9.jpeg';
-import foto10 from '../assets/photos/foto10.jpeg';
-import foto11 from '../assets/photos/foto11.jpeg';
-import foto12 from '../assets/photos/foto12.jpeg';
-import foto13 from '../assets/photos/foto13.jpeg';
-import foto14 from '../assets/photos/foto14.jpeg';
-import foto15 from '../assets/photos/foto15.jpeg';
+import BackButton from '../ui/BackButton';
+import { PHOTOS, MUSIC } from '../../data/media';
 
 const FONT_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap";
 
@@ -93,91 +77,91 @@ const SECCIONES = [
     tag: 'el primer momento',
     quote: ['Desde que te empecé a conocer empecé a mirar algo ', 'diferente'],
     cuerpo: 'Hay personas que se quedan grabadas para siempre, y siento que tú serás una de ellas. No sé si fue tu sonrisa, tu mirada o simplemente tú, pero algo cambió en mí desde que te empecé a conocer.',
-    foto: foto1, fotoAlt: 'Tú', icono: '📷', fotoLabel: 'Tu foto aquí', num: '01', reverse: false,
+    foto: PHOTOS.inicioCarroGraciosa, fotoAlt: 'Tú', icono: '📷', fotoLabel: 'Tu foto aquí', num: '01', reverse: false,
   },
   {
     tag: 'lo que me das',
     quote: ['Me haces sentir ', 'en casa', ' donde sea que estés'],
     cuerpo: 'Contigo el mundo tiene otro color. No necesito un lugar especial cuando estás tú, porque donde estás tú, ya es mi lugar favorito.',
-    foto: foto2, fotoAlt: 'Los dos', icono: '🌅', fotoLabel: 'Foto de los dos', num: '02', reverse: true,
+    foto: PHOTOS.inicioMiradasOjos, fotoAlt: 'Los dos', icono: '🌅', fotoLabel: 'Foto de los dos', num: '02', reverse: true,
   },
   {
     tag: 'lo que prometo',
     quote: ['Estar ahí, ', 'siempre', ', en cada momento'],
     cuerpo: 'No sé qué nos depara el futuro, pero sé que quiero que estés en él. Quiero seguir aprendiendo de ti, riendo contigo y construyendo algo bonito juntos.',
-    foto: foto3, fotoAlt: 'Recuerdo favorito', icono: '💫', fotoLabel: 'Recuerdo favorito', num: '03', reverse: false,
+    foto: PHOTOS.inicioBuzoMorado, fotoAlt: 'Recuerdo favorito', icono: '💫', fotoLabel: 'Recuerdo favorito', num: '03', reverse: false,
   },
   {
     tag: 'y lo que deseo',
     quote: ['Seguir escribiendo esta historia, ', 'página a página', ', contigo.'],
     cuerpo: 'Gracias por ser tú, por cada momento compartido y por los que aún nos quedan por vivir. Te quiero más de lo que las palabras pueden expresar, y espero que este pequeño regalo te haga sonreír tanto como tú me haces sonreír a mí.',
-    foto: foto4, fotoAlt: 'Nuestro futuro', icono: '🌟', fotoLabel: 'Nuestro futuro aquí', num: '04', reverse: true,
+    foto: PHOTOS.inicioCollageImportante, fotoAlt: 'Nuestro futuro', icono: '🌟', fotoLabel: 'Nuestro futuro aquí', num: '04', reverse: true,
   },
   {
     tag: 'momentos de tú y yo',
     quote: ['Cada día contigo es una razón más para ', 'sonreír', '.'],
     cuerpo: 'Contigo aprendí que el amor no es solo un sentimiento, sino una elección diaria. Elegir estar juntos, elegir apoyarnos y elegir amarnos incluso en los días difíciles.',
-    foto: foto5, fotoAlt: 'Nuestro segundo momento', icono: '💕', fotoLabel: 'Nuestro segundo momento', num: '05', reverse: false,
+    foto: PHOTOS.campoSelfieBesito, fotoAlt: 'Nuestro segundo momento', icono: '💕', fotoLabel: 'Nuestro segundo momento', num: '05', reverse: false,
   },
   {
     tag: 'lo que me inspiras',
     quote: ['Te sentí tan ', 'diferente', ' a todo lo demás desde el principio.'],
     cuerpo: 'No quería volver a sentir esto, pero de la nada apareciste tú y me sorprendiste de una manera muy bonita. Conocerte fue como un premio sorpresa que no esperaba y que hoy atesoro con todo.',
-    foto: foto6, fotoAlt: 'Lo que me inspiras', icono: '🎨', fotoLabel: 'Lo que me inspiras', num: '06', reverse: true,
+    foto: PHOTOS.campoSonriendoCerca, fotoAlt: 'Lo que me inspiras', icono: '🎨', fotoLabel: 'Lo que me inspiras', num: '06', reverse: true,
   },
   {
     tag: 'lo que me haces sentir',
     quote: ['Cuando estoy contigo encuentro una ', 'tranquilidad', ' de la que no quiero salir.'],
     cuerpo: 'Me haces perderme en una calma absoluta. Sentir tu piel, tu calor, tu respiración... es algo tan especial que a veces me asusta lo mucho que lo necesito. Y aun así, lo anhelo siempre.',
-    foto: foto7, fotoAlt: 'Lo que me haces sentir', icono: '❤️', fotoLabel: 'Lo que me haces sentir', num: '07', reverse: false,
+    foto: PHOTOS.campoAcostados, fotoAlt: 'Lo que me haces sentir', icono: '❤️', fotoLabel: 'Lo que me haces sentir', num: '07', reverse: false,
   },
   {
     tag: 'nuestros momentos más bonitos',
     quote: ['El tiempo vuela a tu lado y ', 'siempre', ' quiero un poco más.'],
     cuerpo: 'No entiendo cómo unas cuantas horas se vuelven tan pocas estando contigo. Cada momento se pasa volando, como si el tiempo no quisiera quedarse. Ojalá podamos seguir sumando muchos más.',
-    foto: foto8, fotoAlt: 'Nuestro tercer momento', icono: '💞', fotoLabel: 'Nuestro tercer momento', num: '08', reverse: true,
+    foto: PHOTOS.campoAbrazadosSombra, fotoAlt: 'Nuestro tercer momento', icono: '💞', fotoLabel: 'Nuestro tercer momento', num: '08', reverse: true,
   },
   {
     tag: 'lo que me has enseñado',
     quote: ['Sin darme cuenta, te fuiste volviendo ', 'alguien muy especial', ' para mí.'],
     cuerpo: 'A veces todo puede ser confuso, pero contigo todo se siente más tranquilo, más claro. Eres de esas personas que se quedan en la mente durante el día y sacan sonrisas sin razón.',
-    foto: foto9, fotoAlt: 'Lo que me has enseñado', icono: '📚', fotoLabel: 'Lo que me has enseñado', num: '09', reverse: false,
+    foto: PHOTOS.campoJuntosPasto, fotoAlt: 'Lo que me has enseñado', icono: '📚', fotoLabel: 'Lo que me has enseñado', num: '09', reverse: false,
   },
   {
     tag: 'lo que espero',
     quote: ['No me cansaría de verte ', 'sonreír', ' jamás.'],
     cuerpo: 'Esos ojitos me hipnotizan y me hacen sentir en paz. Quiero pasar mucho tiempo contigo, lleno de tranquilidad, cariño y momentos bonitos. Que al final solo seamos tú y yo contra el mundo.',
-    foto: foto10, fotoAlt: 'Nuestro futuro', icono: '🌟', fotoLabel: 'Nuestro futuro', num: '10', reverse: true,
+    foto: PHOTOS.campoChaquetaCafe, fotoAlt: 'Nuestro futuro', icono: '🌟', fotoLabel: 'Nuestro futuro', num: '10', reverse: true,
   },
   {
     tag: 'lo que agradezco',
     quote: ['Eres increíble, inteligente, hermosa y capaz de ', 'todo', ' lo que te propongas.'],
     cuerpo: 'A veces no te digo todo lo que siento, y por eso quiero que lo leas aquí. Nunca dudes de ti misma, porque yo veo en ti una luz maravillosa. Estoy muy orgulloso de la persona que eres.',
-    foto: foto11, fotoAlt: 'Lo que agradezco', icono: '🙏', fotoLabel: 'Lo que agradezco', num: '11', reverse: false,
+    foto: PHOTOS.inicioBlancoNegro, fotoAlt: 'Lo que agradezco', icono: '🙏', fotoLabel: 'Lo que agradezco', num: '11', reverse: false,
   },
   {
     tag: 'lo que admiro',
     quote: ['Fue algo tan ', 'inusual y bonito', ' que aún no sé cómo explicarlo.'],
     cuerpo: 'De la nada pasó, y hoy estamos aquí. Siento una felicidad que no sé describir y espero que no se acabe. Quiero recordarte lo feliz que me haces, cada día, sin excepción.',
-    foto: foto12, fotoAlt: 'Lo que admiro', icono: '👏', fotoLabel: 'Lo que admiro', num: '12', reverse: true,
+    foto: PHOTOS.campoBesoMejilla, fotoAlt: 'Lo que admiro', icono: '👏', fotoLabel: 'Lo que admiro', num: '12', reverse: true,
   },
   {
     tag: 'lo que valoro',
     quote: ['Me enamoré de tu ', 'esencia', ', de esa forma tan tuya de ser.'],
     cuerpo: 'Dentro de mí empezó a crecer un sentimiento que no esperaba volver a tener. Pero llegaste tú, y todo cambió. No me arrepiento de ninguno de esos cambios.',
-    foto: foto13, fotoAlt: 'Lo que valoro', icono: '💎', fotoLabel: 'Lo que valoro', num: '13', reverse: false,
+    foto: PHOTOS.detalleJuntosCampo, fotoAlt: 'Lo que valoro', icono: '💎', fotoLabel: 'Lo que valoro', num: '13', reverse: false,
   },
   {
     tag: 'lo que deseo para nosotros',
     quote: ['Te quiero y lo ', 'gritaría', ' para que todos lo supieran.'],
     cuerpo: 'Lo repetiría una y mil veces sin cansarme. Lo gritaría para que supieran lo feliz que me haces. Simplemente gracias por llegar a mi vida de la manera en que lo hiciste.',
-    foto: foto14, fotoAlt: 'Lo que deseo para nosotros', icono: '😍', fotoLabel: 'Lo que deseo para nosotros', num: '14', reverse: true,
+    foto: PHOTOS.inicioTardeVerde, fotoAlt: 'Lo que deseo para nosotros', icono: '😍', fotoLabel: 'Lo que deseo para nosotros', num: '14', reverse: true,
   },
   {
     tag: 'lo que sueño',
     quote: ['Tú y yo contra el mundo, ', 'encontrándonos siempre', ' sin importar lo que pase.'],
     cuerpo: 'Sueño con un futuro lleno de amor, risas y momentos que solo podamos describir nosotros dos. Gracias por ser mi lugar favorito, mi calma y mi razón para sonreír cada día.',
-    foto: foto15, fotoAlt: 'Lo que sueño', icono: '💭', fotoLabel: 'Lo que sueño', num: '15', reverse: false,
+    foto: PHOTOS.inicioTardeCalida, fotoAlt: 'Lo que sueño', icono: '💭', fotoLabel: 'Lo que sueño', num: '15', reverse: false,
   },
 ];
 
@@ -310,7 +294,7 @@ function MusicBar({ audioRef, audioSrc }) {
 }
 
 function LandingAmor({ onBack }) {
-  const AUDIO_SRC = cancion;
+  const AUDIO_SRC = MUSIC.songForMyLove;
   const particlesRef = useRef(null);
   const audioRef = useRef(null);
 

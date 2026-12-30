@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import foto2 from '../assets/photos/foto2.jpeg';
+import { PHOTOS } from '../../data/media';
 
 const SCRATCH_CSS = `
   @keyframes popIn {
@@ -557,7 +557,7 @@ export default function ScratchGame({ onComplete, onNext }) {
             marginBottom: '16px',
           }}>
             <img
-              src={foto2}
+              src={PHOTOS.inicioMiradasOjos}
               alt="Nosotros"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />

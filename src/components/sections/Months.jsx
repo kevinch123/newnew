@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import BackButton from './ui/BackButton';
-import { MONTH_7_TEXT, MONTH_8_LETTER, MONTH_9_LETTER } from '../data/specialChapters';
+import BackButton from '../ui/BackButton';
+import { MONTH_7_TEXT, MONTH_8_LETTER, MONTH_9_LETTER } from '../../data/specialChapters';
+import { APP_CONFIG } from '../../config/appConfig';
 
 const MONTHS_CSS = `
   @keyframes fadeUp {
@@ -191,11 +192,11 @@ export default function Months({ onBack, onNavigate }) {
   useEffect(() => {
     const calculateTimeLeft = () => {
       const now = new Date();
-      let nextAnniversary = new Date(now.getFullYear(), now.getMonth(), 14);
+      let nextAnniversary = new Date(now.getFullYear(), now.getMonth(), APP_CONFIG.anniversaryDay);
       
-      // Si ya pasó el 14 de este mes, el próximo es el mes que viene
+      // Si ya pasó el día de aniversario de este mes, el próximo es el mes que viene
       if (now.getTime() >= nextAnniversary.getTime()) {
-        nextAnniversary = new Date(now.getFullYear(), now.getMonth() + 1, 14);
+        nextAnniversary = new Date(now.getFullYear(), now.getMonth() + 1, APP_CONFIG.anniversaryDay);
       }
 
       const difference = nextAnniversary.getTime() - now.getTime();

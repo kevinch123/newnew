@@ -1,33 +1,38 @@
 /**
  * 📱 APP PRINCIPAL
- * 
- * Este es el componente raíz de la aplicación.
- * Maneja la navegación entre diferentes pantallas.
+ *
+ * Maneja la navegación entre los capítulos iniciales y el menú principal.
+ * Para activar/desactivar pantallas especiales, edita `src/config/appConfig.js`.
  */
 
 import { useState } from 'react';
-import Home from './components/Home';
-import LandingAmor from './components/LandingAmor';
-import MusicPlayer from './components/MusicPlayer';
-import Letters from './components/Letters';
-import YellowFlowers from './components/YellowFlowers';
-import Photos from './components/Photos';
-import Reasons from './components/Reasons';
+import { APP_CONFIG } from './config/appConfig';
+
+// Layout y menús
+import Home from './components/layout/Home';
+import Journey from './components/layout/Journey';
+import Memories from './components/layout/Memories';
 import BackButton from './components/ui/BackButton';
 
-// Nuevos componentes agrupadores
-import Journey from './components/Journey';
-import Memories from './components/Memories';
-import Months from './components/Months';
-import MovieQuotes from './components/MovieQuotes';
-import WelcomeLetter from './components/WelcomeLetter';
-import ScratchGame from './components/ScratchGame';
-import PuzzleGame from './components/PuzzleGame';
-import MemoryGame from './components/MemoryGame';
-import ConstellationGame from './components/ConstellationGame';
-import YearRecap from './components/YearRecap';
+// Dinámicas por mes y especiales
+import ScratchGame from './components/chapters/ScratchGame';
+import PuzzleGame from './components/chapters/PuzzleGame';
+import MemoryGame from './components/chapters/MemoryGame';
+import ConstellationGame from './components/chapters/ConstellationGame';
+import YearRecap from './components/chapters/YearRecap';
 
-const ENABLE_YEAR_RECAP = false; // Cambiar a true para activar el Especial Fin de Año 2026 -> 2027
+// Secciones clásicas
+import LandingAmor from './components/sections/LandingAmor';
+import MusicPlayer from './components/sections/MusicPlayer';
+import Letters from './components/sections/Letters';
+import YellowFlowers from './components/sections/YellowFlowers';
+import Photos from './components/sections/Photos';
+import Reasons from './components/sections/Reasons';
+import Months from './components/sections/Months';
+import MovieQuotes from './components/sections/MovieQuotes';
+import WelcomeLetter from './components/sections/WelcomeLetter';
+
+const ENABLE_YEAR_RECAP = APP_CONFIG.features.enableYearRecap;
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -102,7 +107,7 @@ function App() {
         <Home onNavigate={handleNavigate} />
       )}
 
-      {/* ── AGRUPADORES NUEVOS ── */}
+      {/* ── AGRUPADORES ── */}
       {currentPage === 'journey' && (
         <Journey onNavigate={handleNavigate} onBack={() => handleNavigate('home')} />
       )}

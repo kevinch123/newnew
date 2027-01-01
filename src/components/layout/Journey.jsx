@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import BackButton from '../ui/BackButton';
+import { APP_CONFIG } from '../../config/appConfig';
 
 const JOURNEY_CSS = `
   @keyframes drawLine {
@@ -97,13 +98,63 @@ const JOURNEY_CSS = `
 `;
 
 const STOPS = [
+  ...(APP_CONFIG.features.enableYearRecap
+    ? [{
+        id: 'recap',
+        title: 'Especial Fin de Año',
+        date: '2026 → 2027',
+        desc: 'Nuestro recap con JVKE — her, las 12 uvas de Año Nuevo y tu carta.',
+        icon: '🎆',
+        delay: '0.1s',
+      }]
+    : []),
+  {
+    id: 'constellation',
+    title: 'Constelación de 12 Estrellas',
+    date: 'Mes 9 · Diciembre',
+    desc: 'Doce momentos distintos formando nuestro corazón iluminado y mi cumple.',
+    icon: '🌟',
+    delay: '0.18s',
+  },
+  {
+    id: 'memory',
+    title: 'Memorama del Amor',
+    date: 'Mes 8 · Noviembre',
+    desc: 'Seis parejas de recuerdos con frases escritas para ti.',
+    icon: '🃏',
+    delay: '0.26s',
+  },
+  {
+    id: 'puzzle',
+    title: 'Rompecabezas de Fotos',
+    date: 'Mes 7 · Octubre',
+    desc: 'Cuatro rompecabezas de nuestra historia con música especial.',
+    icon: '🧩',
+    delay: '0.34s',
+  },
+  {
+    id: 'scratch',
+    title: 'Rasca y Gana del Amor',
+    date: 'Mes 7 · Octubre',
+    desc: 'Ticket ganador dorado con cupones y sorpresas.',
+    icon: '🎰',
+    delay: '0.42s',
+  },
+  {
+    id: 'welcome',
+    title: 'Sobre de Bienvenida',
+    date: 'Mes 6 · Medio Año',
+    desc: 'El sobre especial que abriste al llegar a nuestro medio año.',
+    icon: '💌',
+    delay: '0.5s',
+  },
   {
     id: 'quotes',
     title: 'Voces del Corazón',
     date: 'Frases para ti',
     desc: 'Mensajes de nuestros personajes favoritos que expresan lo que siento.',
     icon: '🎬',
-    delay: '0.2s'
+    delay: '0.58s',
   },
   {
     id: 'flowers',
@@ -111,7 +162,7 @@ const STOPS = [
     date: 'Solo para ti',
     desc: 'Un detalle brillante para iluminar tu día.',
     icon: '🌻',
-    delay: '0.5s'
+    delay: '0.66s',
   },
   {
     id: 'reasons',
@@ -119,7 +170,7 @@ const STOPS = [
     date: 'Por qué te amo',
     desc: 'Cien motivos por los que eres especial para mí.',
     icon: '❤️',
-    delay: '0.8s'
+    delay: '0.74s',
   },
   {
     id: 'landing',
@@ -127,8 +178,8 @@ const STOPS = [
     date: 'Nuestra Historia',
     desc: 'Donde empezó todo nuestro viaje juntos.',
     icon: '📖',
-    delay: '1.1s'
-  }
+    delay: '0.82s',
+  },
 ];
 
 export default function Journey({ onNavigate, onBack }) {

@@ -12,12 +12,17 @@ export const APP_CONFIG = {
   authorName: 'Kevin Chachinoy',
   shortAuthor: 'Tu Kevin ❤️',
 
-  /** Clave de localStorage para recordar que ya completó el recorrido inicial */
-  onboardingStorageKey: 'para_ti_seen_v9',
+  /** Número de WhatsApp con código de país (Colombia: 57) para compartir deseos opcionalmente */
+  whatsappNumber: '573235087561',
+
+  /** Clave de localStorage para recordar que ya vio el inicio actual (Fin de Año 2026 → 2027) */
+  onboardingStorageKey: 'para_ti_seen_v2027',
 
   /** Feature flags: activa/desactiva pantallas especiales en 1 línea */
   features: {
-    /** Cambiar a true cuando quieras publicar el Especial Fin de Año 2026 → 2027 */
-    enableYearRecap: false,
+    /** Especial Fin de Año 2026 → 2027 activo */
+    enableYearRecap: true,
+    /** Mostrar siempre el Especial Fin de Año al abrir la app (ignora localStorage) */
+    alwaysShowEntryRecap: true,
   },
 };

@@ -3,9 +3,10 @@ import {
   YEAR_RECAP_SLIDES,
   YEAR_RECAP_AUDIO,
   YEAR_RECAP_SONG_LABEL,
-  NEW_YEAR_WISHES,
+  NEW_YEAR_GRAPES_KEVIN,
   NEW_YEAR_LETTER,
 } from '../../data/specialChapters';
+import { APP_CONFIG } from '../../config/appConfig';
 
 const RECAP_CSS = `
   @keyframes recFadeUp {
@@ -14,19 +15,19 @@ const RECAP_CSS = `
   }
   @keyframes recZoomIn {
     from { transform: scale(1.0); }
-    to   { transform: scale(1.13); }
+    to   { transform: scale(1.05); }
   }
   @keyframes recZoomOut {
-    from { transform: scale(1.13); }
+    from { transform: scale(1.05); }
     to   { transform: scale(1.0); }
   }
   @keyframes recPanLeft {
-    from { transform: scale(1.12) translateX(2.5%); }
-    to   { transform: scale(1.12) translateX(-2.5%); }
+    from { transform: scale(1.04) translateX(1.2%); }
+    to   { transform: scale(1.04) translateX(-1.2%); }
   }
   @keyframes recPanRight {
-    from { transform: scale(1.12) translateX(-2.5%); }
-    to   { transform: scale(1.12) translateX(2.5%); }
+    from { transform: scale(1.04) translateX(-1.2%); }
+    to   { transform: scale(1.04) translateX(1.2%); }
   }
   @keyframes recFlashFast {
     0%   { opacity: 0.5; }
@@ -44,6 +45,10 @@ const RECAP_CSS = `
     0%   { background-position: -200% center; }
     100% { background-position:  200% center; }
   }
+  @keyframes recGrapePulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
   .rec-shimmer {
     background: linear-gradient(105deg, #c9a84c 0%, #f5e09a 35%, #e8c35a 50%, #f5e09a 65%, #b8882a 100%);
     background-size: 200% auto;
@@ -51,6 +56,38 @@ const RECAP_CSS = `
     -webkit-text-fill-color: transparent;
     background-clip: text;
     animation: recShimmer 4s linear infinite;
+  }
+  .grape-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+  }
+  .grape-btn:hover {
+    transform: scale(1.1);
+  }
+  .grape-btn:active {
+    transform: scale(0.95);
+  }
+  .grape-btn::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    width: 12px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.38);
+    transform: rotate(-28deg);
+    pointer-events: none;
   }
 `;
 
@@ -83,9 +120,54 @@ function getSlideDurationMs(slide, index, total) {
   return 2000;
 }
 
+const GRAPES_STORAGE_KEY = 'para_ti_uvas_2027';
+
+// 6 uvas doradas (deseos de Kevin) + 6 uvas moradas (deseos de ella) en racimo 4 · 4 · 3 · 1
+const HER_GRAPES = [1, 2, 3, 4, 5, 6].map((n) => ({
+  id: `h${n}`,
+  num: n,
+  owner: 'her',
+  icon: '🍇',
+  title: `Tu deseo #${n}`,
+}));
+
+const GRAPE_ROWS = [
+  [NEW_YEAR_GRAPES_KEVIN[0], HER_GRAPES[0], NEW_YEAR_GRAPES_KEVIN[1], HER_GRAPES[1]],
+  [HER_GRAPES[2], NEW_YEAR_GRAPES_KEVIN[2], HER_GRAPES[3], NEW_YEAR_GRAPES_KEVIN[3]],
+  [NEW_YEAR_GRAPES_KEVIN[4], HER_GRAPES[4], NEW_YEAR_GRAPES_KEVIN[5]],
+  [HER_GRAPES[5]],
+];
+
+function loadSavedGrapes() {
+  try {
+    const raw = window.localStorage.getItem(GRAPES_STORAGE_KEY);
+    if (!raw) return { lit: [], texts: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      lit: Array.isArray(parsed.lit) ? parsed.lit : [],
+      texts: parsed.texts && typeof parsed.texts === 'object' ? parsed.texts : {},
+    };
+  } catch {
+    return { lit: [], texts: {} };
+  }
+}
+
+function persistGrapes(lit, texts) {
+  try {
+    window.localStorage.setItem(GRAPES_STORAGE_KEY, JSON.stringify({ lit, texts }));
+  } catch {
+    // Ignorar si el navegador bloquea localStorage
+  }
+}
+
 // Canvas ligero de fuegos artificiales y confeti dorado para el cierre
-function FireworksCanvas() {
+function FireworksCanvas({ intense = false }) {
   const canvasRef = useRef(null);
+  const intenseRef = useRef(intense);
+
+  useEffect(() => {
+    intenseRef.current = intense;
+  }, [intense]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -102,15 +184,15 @@ function FireworksCanvas() {
     resize();
     window.addEventListener('resize', resize);
 
-    const colors = ['#f5e09a', '#c9a84c', '#ffffff', '#ff6b8b', '#ffd1dc'];
+    const colors = ['#f5e09a', '#c9a84c', '#ffffff', '#ff6b8b', '#c084fc', '#ffd1dc'];
 
     const spawnBurst = () => {
-      const cx = canvas.width * (0.15 + Math.random() * 0.7);
-      const cy = canvas.height * (0.12 + Math.random() * 0.42);
-      const count = 28 + Math.floor(Math.random() * 18);
+      const cx = canvas.width * (0.12 + Math.random() * 0.76);
+      const cy = canvas.height * (0.1 + Math.random() * 0.44);
+      const count = (intenseRef.current ? 42 : 28) + Math.floor(Math.random() * 18);
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 1.6 + Math.random() * 3.8;
+        const speed = (intenseRef.current ? 2.1 : 1.6) + Math.random() * 3.8;
         particles.push({
           x: cx,
           y: cy,
@@ -129,7 +211,8 @@ function FireworksCanvas() {
       tick += 1;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      if (tick % 58 === 0) {
+      const interval = intenseRef.current ? 28 : 58;
+      if (tick % interval === 0) {
         spawnBurst();
       }
 
@@ -178,10 +261,18 @@ export default function YearRecap({ onComplete, onBack }) {
   const [isMuted, setIsMuted] = useState(false);
   const [audioTime, setAudioTime] = useState(0);
   const [audioDuration, setAudioDuration] = useState(172);
-  const [litWishes, setLitWishes] = useState([]);
+  const [litGrapes, setLitGrapes] = useState(() => loadSavedGrapes().lit);
+  const [herWishTexts, setHerWishTexts] = useState(() => loadSavedGrapes().texts);
+  const [activeGrape, setActiveGrape] = useState(null);
+  const [draftWish, setDraftWish] = useState('');
   const [showLetter, setShowLetter] = useState(false);
   const audioRef = useRef(null);
   const videoRef = useRef(null);
+
+  const litKevinCount = NEW_YEAR_GRAPES_KEVIN.filter((g) => litGrapes.includes(g.id)).length;
+  const litHerCount = HER_GRAPES.filter((g) => litGrapes.includes(g.id)).length;
+  const totalLitGrapes = litKevinCount + litHerCount;
+  const allGrapesDone = totalLitGrapes === 12;
 
   const totalSlides = YEAR_RECAP_SLIDES.length;
   const currentSlide = YEAR_RECAP_SLIDES[slideIndex] || YEAR_RECAP_SLIDES[0];
@@ -277,8 +368,53 @@ export default function YearRecap({ onComplete, onBack }) {
     else setPhase('finale');
   };
 
-  const toggleWish = (idx) => {
-    setLitWishes((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+  const markGrapeLit = (id, wishText) => {
+    setLitGrapes((prev) => {
+      const nextLit = prev.includes(id) ? prev : [...prev, id];
+      const nextTexts = typeof wishText === 'string' && wishText.trim()
+        ? { ...herWishTexts, [id]: wishText.trim() }
+        : herWishTexts;
+      if (typeof wishText === 'string' && wishText.trim()) {
+        setHerWishTexts(nextTexts);
+      }
+      persistGrapes(nextLit, nextTexts);
+      return nextLit;
+    });
+  };
+
+  const handleOpenGrape = (grape) => {
+    setActiveGrape(grape);
+    if (grape.owner === 'kevin') {
+      markGrapeLit(grape.id);
+      setDraftWish('');
+    } else {
+      setDraftWish(herWishTexts[grape.id] || '');
+    }
+  };
+
+  const handleSaveHerWish = (secret = false) => {
+    if (!activeGrape) return;
+    markGrapeLit(activeGrape.id, secret ? '' : draftWish);
+    setActiveGrape(null);
+    setDraftWish('');
+  };
+
+  const handleShareWishesWhatsApp = () => {
+    const lines = HER_GRAPES.map((g) => {
+      const saved = herWishTexts[g.id];
+      if (!litGrapes.includes(g.id)) return `🍇 Uva #${g.num}: Por pedir ✨`;
+      return saved ? `🍇 Uva #${g.num}: ${saved}` : `🍇 Uva #${g.num}: En secreto ✨`;
+    });
+    const message = [
+      '¡Feliz Año Nuevo 2027, mi amor! 🥂✨',
+      'Ya abrí las 12 uvas de la suerte y quise compartirte mis deseos:',
+      '',
+      ...lines,
+      '',
+      'Te amo 💖',
+    ].join('\n');
+    const url = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleExit = () => {
@@ -522,7 +658,7 @@ export default function YearRecap({ onComplete, onBack }) {
             style={{ position: 'fixed', top: '70px', bottom: '90px', right: 0, width: '28%', zIndex: 18, cursor: 'pointer' }}
           />
 
-          {/* Fondo difuminado sutil para fotos verticales / contain */}
+          {/* Fondo difuminado ambiental que llena la pantalla (móvil y escritorio) */}
           {currentSlide.type === 'image' && (
             <img
               src={currentSlide.src}
@@ -534,49 +670,65 @@ export default function YearRecap({ onComplete, onBack }) {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                filter: 'blur(26px) brightness(0.42)',
-                transform: 'scale(1.12)',
+                filter: 'blur(30px) brightness(0.42) saturate(1.15)',
+                transform: 'scale(1.16)',
                 zIndex: 1,
               }}
             />
           )}
 
-          {/* Media principal */}
-          {currentSlide.type === 'video' ? (
-            <video
-              key={`vid-${slideIndex}`}
-              ref={videoRef}
-              src={currentSlide.src}
-              autoPlay
-              muted
-              playsInline
-              style={{
-                position: 'relative',
-                zIndex: 5,
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                background: '#000',
-              }}
-            />
-          ) : (
-            <img
-              key={`img-${slideIndex}`}
-              src={currentSlide.src}
-              alt={currentSlide.caption}
-              style={{
-                position: 'relative',
-                zIndex: 5,
-                width: '100%',
-                height: '100%',
-                objectFit: currentSlide.fit || 'cover',
-                animation: currentSlide.fit === 'contain'
-                  ? 'recFadeUp 0.7s ease both'
-                  : `${motionName} ${Math.max(1.4, slideDurationSec + 0.4)}s ease-out forwards`,
-                animationPlayState: isPaused ? 'paused' : 'running',
-              }}
-            />
-          )}
+          {/* Escenario centrado: evita recortar caras o lados tanto en celular como en PC */}
+          <div style={{
+            position: 'relative',
+            zIndex: 5,
+            width: '100%',
+            height: '100%',
+            padding: '72px 12px 116px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+            {currentSlide.type === 'video' ? (
+              <video
+                key={`vid-${slideIndex}`}
+                ref={videoRef}
+                src={currentSlide.src}
+                autoPlay
+                muted
+                playsInline
+                style={{
+                  maxWidth: '100%',
+                  maxHeight: '100%',
+                  width: 'auto',
+                  height: 'auto',
+                  objectFit: 'contain',
+                  borderRadius: '14px',
+                  boxShadow: '0 20px 55px rgba(0,0,0,0.7), 0 0 0 1px rgba(245,224,154,0.22)',
+                  background: '#000',
+                }}
+              />
+            ) : (
+              <img
+                key={`img-${slideIndex}`}
+                src={currentSlide.src}
+                alt={currentSlide.caption}
+                style={{
+                  maxWidth: '100%',
+                  maxHeight: '100%',
+                  width: 'auto',
+                  height: 'auto',
+                  objectFit: 'contain',
+                  borderRadius: '14px',
+                  boxShadow: '0 20px 55px rgba(0,0,0,0.7), 0 0 0 1px rgba(245,224,154,0.22)',
+                  animation: currentSlide.fit === 'contain'
+                    ? 'recFadeUp 0.7s ease both'
+                    : `${motionName} ${Math.max(1.4, slideDurationSec + 0.4)}s ease-out forwards`,
+                  animationPlayState: isPaused ? 'paused' : 'running',
+                }}
+              />
+            )}
+          </div>
 
           {/* Destellos dorados en las diapositivas finales */}
           {currentSlide.climax && (
@@ -654,27 +806,27 @@ export default function YearRecap({ onComplete, onBack }) {
         </div>
       )}
 
-      {/* ── FASE 3: FINALE + FUEGOS ARTIFICIALES + DESEOS + CARTA ── */}
+      {/* ── FASE 3: FINALE + 12 UVAS + FUEGOS ARTIFICIALES + CARTA ── */}
       {phase === 'finale' && (
         <>
-          <FireworksCanvas />
+          <FireworksCanvas intense={allGrapesDone} />
           <div style={{
             position: 'relative',
             zIndex: 10,
             width: '100%',
             maxWidth: '480px',
-            padding: '32px 20px 44px',
+            padding: '28px 18px 44px',
             textAlign: 'center',
             animation: 'recFadeUp 0.7s ease',
           }}>
-            <p style={{ fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: 'rgba(201,168,76,0.8)', margin: '0 0 8px' }}>
-              ✦ &nbsp; gracias por este año &nbsp; ✦
+            <p style={{ fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: 'rgba(201,168,76,0.8)', margin: '0 0 6px' }}>
+              ✦ &nbsp; las 12 uvas de año nuevo &nbsp; ✦
             </p>
             <h1 style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: 'clamp(40px, 10vw, 60px)',
+              fontSize: 'clamp(38px, 10vw, 56px)',
               fontWeight: 600,
-              margin: '0 0 8px',
+              margin: '0 0 6px',
               lineHeight: 1.05,
             }}>
               <span className="rec-shimmer">¡Feliz 2027!</span>
@@ -682,53 +834,139 @@ export default function YearRecap({ onComplete, onBack }) {
             <p style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontStyle: 'italic',
-              fontSize: '19px',
-              color: 'rgba(255,255,255,0.82)',
-              margin: '0 0 22px',
+              fontSize: '18px',
+              color: 'rgba(255,255,255,0.84)',
+              margin: '0 0 12px',
+              lineHeight: 1.4,
             }}>
-              Toca cada deseo para encenderlo para nuestro nuevo año:
+              {allGrapesDone
+                ? '¡Las 12 uvas están listas! Que todo lo bonito se nos cumpla este 2027 🥂'
+                : 'Toca cada uva del racimo: las doradas guardan mis deseos contigo y las moradas son para tus deseos.'}
             </p>
 
-            {/* 3 Deseos */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '22px' }}>
-              {NEW_YEAR_WISHES.map((wish, idx) => {
-                const isLit = litWishes.includes(idx);
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => toggleWish(idx)}
-                    style={{
-                      textAlign: 'left',
-                      padding: '14px 16px',
-                      borderRadius: '16px',
-                      border: isLit ? '1px solid #f5e09a' : '1px solid rgba(201,168,76,0.28)',
-                      background: isLit
-                        ? 'linear-gradient(145deg, rgba(201,168,76,0.2), rgba(192,56,85,0.14))'
-                        : 'rgba(255,255,255,0.04)',
-                      color: '#fff',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      transition: 'all 0.3s ease',
-                    }}
-                  >
-                    <span style={{ fontSize: '22px' }}>{isLit ? wish.icon : '🕯️'}</span>
-                    <div>
-                      <p style={{ margin: '0 0 2px', fontSize: '12px', fontWeight: 500, color: '#f5e09a' }}>
-                        {wish.title}
-                      </p>
-                      <p style={{ margin: 0, fontSize: '12.5px', color: isLit ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.45)' }}>
-                        {isLit ? wish.text : 'Toca para descubrir este deseo ✨'}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
+            {/* Leyenda y contador de campanadas */}
+            <div style={{
+              display: 'inline-flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '6px 14px',
+              borderRadius: '999px',
+              background: 'rgba(15,6,8,0.65)',
+              border: '1px solid rgba(201,168,76,0.32)',
+              fontSize: '11px',
+              color: 'rgba(255,255,255,0.85)',
+              marginBottom: '16px',
+              backdropFilter: 'blur(6px)',
+            }}>
+              <span style={{ color: '#f5e09a' }}>● Doradas: {litKevinCount}/6</span>
+              <span style={{ opacity: 0.4 }}>|</span>
+              <span style={{ color: '#d8b4fe' }}>● Moradas: {litHerCount}/6</span>
+              <span style={{ opacity: 0.4 }}>|</span>
+              <span>🔔 {totalLitGrapes}/12</span>
+            </div>
+
+            {/* Racimo interactivo de 12 uvas (4 · 4 · 3 · 1) */}
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              marginBottom: '22px',
+              padding: '16px 12px 20px',
+              borderRadius: '26px',
+              background: 'radial-gradient(ellipse at top, rgba(126,34,105,0.18), rgba(15,6,8,0.45) 70%)',
+              border: allGrapesDone ? '1.5px solid rgba(245,224,154,0.65)' : '1px solid rgba(201,168,76,0.2)',
+              boxShadow: allGrapesDone ? '0 0 40px rgba(201,168,76,0.3)' : '0 14px 36px rgba(0,0,0,0.45)',
+              transition: 'all 0.5s ease',
+            }}>
+              {/* Tallo y hojita SVG */}
+              <svg width="86" height="36" viewBox="0 0 86 36" style={{ marginBottom: '-4px', pointerEvents: 'none' }}>
+                <path d="M43 34 C43 20, 44 12, 48 4" stroke="#8a6d3b" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+                <path d="M43 22 C28 16, 18 6, 12 10 C18 22, 28 28, 43 24 Z" fill="rgba(74, 124, 89, 0.85)" stroke="#86efac" strokeOpacity="0.45" strokeWidth="1" />
+                <path d="M45 19 C58 12, 68 8, 74 13 C67 23, 56 26, 45 21 Z" fill="rgba(62, 107, 76, 0.82)" stroke="#86efac" strokeOpacity="0.35" strokeWidth="1" />
+              </svg>
+
+              {GRAPE_ROWS.map((row, rowIdx) => (
+                <div
+                  key={rowIdx}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    marginTop: rowIdx === 0 ? '0px' : '-4px',
+                  }}
+                >
+                  {row.map((grape) => {
+                    const isLit = litGrapes.includes(grape.id);
+                    const isGold = grape.owner === 'kevin';
+
+                    const background = isGold
+                      ? isLit
+                        ? 'radial-gradient(circle at 35% 30%, #fff7d1 0%, #e5be58 45%, #8f6517 100%)'
+                        : 'radial-gradient(circle at 35% 30%, rgba(245,224,154,0.34) 0%, rgba(160,118,38,0.28) 70%, rgba(45,26,8,0.6) 100%)'
+                      : isLit
+                      ? 'radial-gradient(circle at 35% 30%, #f3d6ff 0%, #9b4dca 48%, #4c1d5e 100%)'
+                      : 'radial-gradient(circle at 35% 30%, rgba(216,180,254,0.32) 0%, rgba(107,33,128,0.32) 70%, rgba(30,8,40,0.65) 100%)';
+
+                    const border = isGold
+                      ? isLit ? '1.5px solid #fff3c4' : '1px solid rgba(245,224,154,0.55)'
+                      : isLit ? '1.5px solid #f0abfc' : '1px solid rgba(216,180,254,0.52)';
+
+                    const shadow = isLit
+                      ? isGold
+                        ? '0 0 18px rgba(245,224,154,0.75), inset 0 -6px 10px rgba(0,0,0,0.35)'
+                        : '0 0 18px rgba(192,132,252,0.78), inset 0 -6px 10px rgba(0,0,0,0.35)'
+                      : '0 6px 14px rgba(0,0,0,0.45)';
+
+                    return (
+                      <button
+                        key={grape.id}
+                        className="grape-btn"
+                        onClick={() => handleOpenGrape(grape)}
+                        aria-label={isGold ? `Deseo de Kevin ${grape.num}` : `Tu deseo ${grape.num}`}
+                        style={{
+                          background,
+                          border,
+                          boxShadow: shadow,
+                          animation: !isLit ? 'recGrapePulse 2.6s ease-in-out infinite' : 'none',
+                          animationDelay: `${(grape.num % 4) * 0.25}s`,
+                        }}
+                      >
+                        <span style={{ fontSize: isLit ? '18px' : '15px', filter: isLit ? 'drop-shadow(0 0 4px rgba(0,0,0,0.4))' : 'none' }}>
+                          {isLit ? (isGold ? grape.icon : '💜') : (isGold ? '✨' : '🍇')}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
 
             {/* Botones finales */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {litHerCount > 0 && (
+                <button
+                  onClick={handleShareWishesWhatsApp}
+                  style={{
+                    width: '100%',
+                    padding: '13px',
+                    borderRadius: '30px',
+                    border: '1px solid rgba(134, 239, 172, 0.55)',
+                    background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.35), rgba(15, 118, 110, 0.35))',
+                    color: '#ecfdf5',
+                    fontSize: '12.5px',
+                    fontWeight: 500,
+                    letterSpacing: '0.8px',
+                    cursor: 'pointer',
+                    backdropFilter: 'blur(6px)',
+                    boxShadow: litHerCount === 6 ? '0 0 22px rgba(74, 222, 128, 0.32)' : 'none',
+                  }}
+                >
+                  💚 Enviarle mis deseos a Kevin (opcional)
+                </button>
+              )}
+
               <button
                 onClick={() => setShowLetter(true)}
                 style={{
@@ -782,11 +1020,174 @@ export default function YearRecap({ onComplete, onBack }) {
                   cursor: 'pointer',
                 }}
               >
-                {onBack ? 'Volver a Nuestros Meses' : 'Entrar a nuestro 2027 juntos ✨'}
+                {onBack ? 'Volver a Nuestros Meses' : 'Vamos a nuestro 2027 juntos ✨'}
               </button>
             </div>
           </div>
         </>
+      )}
+
+      {/* Modal de cada uva (deseo de Kevin o deseo de ella) */}
+      {activeGrape && (
+        <div
+          onClick={() => setActiveGrape(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(8,2,8,0.88)',
+            backdropFilter: 'blur(8px)',
+            zIndex: 60,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: activeGrape.owner === 'kevin'
+                ? 'linear-gradient(145deg, #1b0e0a, #2c1b0e)'
+                : 'linear-gradient(145deg, #1a0920, #2b1033)',
+              border: activeGrape.owner === 'kevin'
+                ? '1.5px solid rgba(245,224,154,0.65)'
+                : '1.5px solid rgba(216,180,254,0.65)',
+              borderRadius: '22px',
+              padding: '28px 22px',
+              maxWidth: '420px',
+              width: '100%',
+              textAlign: 'center',
+              boxShadow: '0 22px 55px rgba(0,0,0,0.8)',
+              animation: 'recFadeUp 0.35s ease',
+            }}
+          >
+            <div style={{ fontSize: '42px', marginBottom: '8px' }}>
+              {activeGrape.owner === 'kevin' ? activeGrape.icon : '🍇'}
+            </div>
+            <p style={{
+              fontSize: '10px',
+              letterSpacing: '4px',
+              textTransform: 'uppercase',
+              color: activeGrape.owner === 'kevin' ? '#f5e09a' : '#d8b4fe',
+              margin: '0 0 6px',
+            }}>
+              {activeGrape.owner === 'kevin'
+                ? `Uva dorada #${activeGrape.num} · Mi deseo contigo`
+                : `Uva morada #${activeGrape.num} · Tu deseo`}
+            </p>
+            <h3 style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: '28px',
+              fontStyle: 'italic',
+              fontWeight: 400,
+              color: '#fff',
+              margin: '0 0 14px',
+            }}>
+              {activeGrape.owner === 'kevin' ? activeGrape.title : 'Cierra un segundo los ojos…'}
+            </h3>
+
+            {activeGrape.owner === 'kevin' ? (
+              <>
+                <p style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontStyle: 'italic',
+                  fontSize: '20px',
+                  lineHeight: 1.55,
+                  color: 'rgba(255,255,255,0.9)',
+                  margin: '0 0 22px',
+                }}>
+                  “{activeGrape.text}”
+                </p>
+                <button
+                  onClick={() => setActiveGrape(null)}
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    borderRadius: '30px',
+                    border: 'none',
+                    background: 'linear-gradient(135deg, #c9a84c, #f5e09a)',
+                    color: '#1a080d',
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    letterSpacing: '1.2px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Amén, que se cumpla ✨
+                </button>
+              </>
+            ) : (
+              <>
+                <p style={{
+                  fontSize: '13.5px',
+                  lineHeight: 1.6,
+                  color: 'rgba(255,255,255,0.8)',
+                  margin: '0 0 14px',
+                }}>
+                  Piensa en tu deseo para este 2027. Si quieres guardarlo aquí en tu celular, escríbelo; si prefieres dejarlo en secreto, también vale.
+                </p>
+                <textarea
+                  value={draftWish}
+                  onChange={(e) => setDraftWish(e.target.value)}
+                  placeholder="Escribe tu deseo (opcional)…"
+                  rows={3}
+                  style={{
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(216,180,254,0.4)',
+                    background: 'rgba(0,0,0,0.35)',
+                    color: '#fff',
+                    padding: '12px 14px',
+                    fontFamily: "'Jost', sans-serif",
+                    fontSize: '13.5px',
+                    resize: 'none',
+                    outline: 'none',
+                    marginBottom: '14px',
+                  }}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <button
+                    onClick={() => handleSaveHerWish(false)}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      borderRadius: '30px',
+                      border: 'none',
+                      background: 'linear-gradient(135deg, #a855f7, #e879f9)',
+                      color: '#fff',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      letterSpacing: '1.2px',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {draftWish.trim() ? 'Guardar deseo 🍇' : 'Pedir este deseo 🍇'}
+                  </button>
+                  <button
+                    onClick={() => handleSaveHerWish(true)}
+                    style={{
+                      width: '100%',
+                      padding: '10px',
+                      borderRadius: '30px',
+                      border: '1px solid rgba(216,180,254,0.35)',
+                      background: 'rgba(255,255,255,0.05)',
+                      color: '#e9d5ff',
+                      fontSize: '11.5px',
+                      letterSpacing: '1px',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Ya lo pensé en secreto ✨
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       )}
 
       {/* Modal Carta de Año Nuevo */}
@@ -864,7 +1265,7 @@ export default function YearRecap({ onComplete, onBack }) {
                 cursor: 'pointer',
               }}
             >
-              {onBack ? 'Cerrar y volver' : 'Entrar a nuestro 2027 juntos ✨'}
+              {onBack ? 'Cerrar y volver' : 'Vamos a nuestro 2027 juntos ✨'}
             </button>
           </div>
         </div>

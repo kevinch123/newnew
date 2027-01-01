@@ -35,6 +35,7 @@ import MovieQuotes from './components/sections/MovieQuotes';
 import WelcomeLetter from './components/sections/WelcomeLetter';
 
 const ENABLE_YEAR_RECAP = APP_CONFIG.features.enableYearRecap;
+const ALWAYS_SHOW_ENTRY_RECAP = APP_CONFIG.features.alwaysShowEntryRecap;
 const STORAGE_KEY = APP_CONFIG.onboardingStorageKey;
 
 function readSeenOnboarding() {
@@ -55,8 +56,14 @@ function saveSeenOnboarding() {
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
-  const [welcomeStep, setWelcomeStep] = useState(() => (readSeenOnboarding() ? 'done' : 'scratch'));
+  // Si alwaysShowEntryRecap está activo, siempre abre con el Especial Fin de Año
+  const [welcomeStep, setWelcomeStep] = useState(() => {
+    if (ENABLE_YEAR_RECAP && ALWAYS_SHOW_ENTRY_RECAP) return 'recap';
+    if (readSeenOnboarding()) return 'done';
+    return ENABLE_YEAR_RECAP ? 'recap' : 'scratch';
+  });
   const [letterBackTarget, setLetterBackTarget] = useState('memories');
+  const [chapterBackTarget, setChapterBackTarget] = useState('months');
 
   const finishOnboarding = useCallback((nextPage = 'home') => {
     saveSeenOnboarding();
@@ -72,6 +79,9 @@ function App() {
   const handleNavigate = useCallback((page, options = {}) => {
     if (page === 'letter' && !options.keepLetterBack) {
       setLetterBackTarget('memories');
+    }
+    if (options.fromPage) {
+      setChapterBackTarget(options.fromPage);
     }
     setCurrentPage(page);
     if (!options.fromPopState) {
@@ -168,7 +178,10 @@ function App() {
 
       {/* ── AGRUPADORES ── */}
       {currentPage === 'journey' && (
-        <Journey onNavigate={handleNavigate} onBack={() => handleNavigate('home')} />
+        <Journey
+          onNavigate={(page) => handleNavigate(page, { fromPage: 'journey' })}
+          onBack={() => handleNavigate('home')}
+        />
       )}
       {currentPage === 'memories' && (
         <Memories onNavigate={handleNavigate} onBack={() => handleNavigate('home')} />
@@ -176,7 +189,7 @@ function App() {
       {currentPage === 'months' && (
         <Months
           onBack={() => handleNavigate('home')}
-          onNavigate={handleNavigate}
+          onNavigate={(page) => handleNavigate(page, { fromPage: 'months' })}
           onReplayTour={replayOnboarding}
         />
       )}
@@ -215,40 +228,40 @@ function App() {
       )}
       {currentPage === 'welcome' && (
         <WelcomeLetter
-          onBack={() => handleNavigate('months')}
-          onComplete={() => handleNavigate('months')}
+          onBack={() => handleNavigate(chapterBackTarget)}
+          onComplete={() => handleNavigate(chapterBackTarget)}
         />
       )}
 
-      {/* Dinámicas mensuales y Fin de Año (accesibles desde Months) */}
+      {/* Dinámicas mensuales y Fin de Año (accesibles desde Months y Journey) */}
       {currentPage === 'puzzle' && (
         <PuzzleGame
-          onComplete={() => handleNavigate('months')}
-          onOpenLetter={() => openLetterFrom('months')}
+          onComplete={() => handleNavigate(chapterBackTarget)}
+          onOpenLetter={() => openLetterFrom(chapterBackTarget)}
         />
       )}
       {currentPage === 'scratch' && (
         <ScratchGame
           onNext={() => handleNavigate('puzzle')}
-          onComplete={() => handleNavigate('months')}
+          onComplete={() => handleNavigate(chapterBackTarget)}
         />
       )}
       {currentPage === 'memory' && (
         <MemoryGame
-          onBack={() => handleNavigate('months')}
-          onComplete={() => handleNavigate('months')}
+          onBack={() => handleNavigate(chapterBackTarget)}
+          onComplete={() => handleNavigate(chapterBackTarget)}
         />
       )}
       {currentPage === 'constellation' && (
         <ConstellationGame
-          onBack={() => handleNavigate('months')}
-          onComplete={() => handleNavigate('months')}
+          onBack={() => handleNavigate(chapterBackTarget)}
+          onComplete={() => handleNavigate(chapterBackTarget)}
         />
       )}
       {ENABLE_YEAR_RECAP && currentPage === 'recap' && (
         <YearRecap
-          onBack={() => handleNavigate('months')}
-          onComplete={() => handleNavigate('months')}
+          onBack={() => handleNavigate(chapterBackTarget)}
+          onComplete={() => handleNavigate(chapterBackTarget)}
         />
       )}
     </div>

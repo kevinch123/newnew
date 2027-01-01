@@ -273,28 +273,61 @@ export const YEAR_RECAP_SLIDES = [
   { type: 'image', src: PHOTOS.dicPostalNavidad,         label: '2026 → 2027',  caption: 'Feliz Año Nuevo, mi amor ❤️',       durationMs: 6200, fit: 'contain',  climax: true },
 ];
 
-export const NEW_YEAR_WISHES = [
+export const NEW_YEAR_GRAPES_KEVIN = [
   {
+    id: 'k1',
+    num: 1,
+    owner: 'kevin',
     icon: '🙏',
-    title: 'Salud y paz para ti y los tuyos',
-    text: 'Que Dios te llene de salud, tranquilidad y bendiciones junto a tu mamá durante todo el 2027.',
+    title: 'Salud y bendiciones',
+    text: 'Que Dios siempre te cuide a ti y a tu mamá, y les regale un 2027 tranquilo y lleno de salud.',
   },
   {
+    id: 'k2',
+    num: 2,
+    owner: 'kevin',
     icon: '✨',
-    title: 'Cumplir cada meta',
-    text: 'Tienes talento, fuerza y un corazón enorme. Sé que este nuevo año vas a alcanzar todo lo que te propongas.',
+    title: 'Tus metas y triunfos',
+    text: 'Verte avanzar, crecer y cumplir todo lo que sueñas, porque sé el potencial enorme que tienes.',
   },
   {
-    icon: '💖',
-    title: 'Muchos más capítulos juntos',
-    text: 'Que el 2027 nos siga regalando abrazos, risas, viajes y muchos meses más construyendo nuestra historia.',
+    id: 'k3',
+    num: 3,
+    owner: 'kevin',
+    icon: '🌅',
+    title: 'Más momentos juntos',
+    text: 'Seguir sumando risas, paseos, abrazos y noches bonitas como las de este año.',
+  },
+  {
+    id: 'k4',
+    num: 4,
+    owner: 'kevin',
+    icon: '💞',
+    title: 'Nunca alejarnos',
+    text: 'Que sepamos cuidar lo nuestro siempre y que nada nos llegue a separar.',
+  },
+  {
+    id: 'k5',
+    num: 5,
+    owner: 'kevin',
+    icon: '🤝',
+    title: 'Mi apoyo siempre',
+    text: 'Que nunca olvides que aquí tienes a alguien que siempre te va a apoyar y estar para ti.',
+  },
+  {
+    id: 'k6',
+    num: 6,
+    owner: 'kevin',
+    icon: '🥂',
+    title: 'Muchos años más',
+    text: 'Seguir recibiendo muchos meses, cumpleaños y años nuevos juntos, mi vida.',
   },
 ];
 
 export const NEW_YEAR_LETTER = {
   title: 'Feliz Año Nuevo 2027',
-  subtitle: 'Gracias por mi mejor 2026',
+  subtitle: 'El único final que quiero vivir contigo',
   message:
-    'Mi amor hermosa, se nos va el 2026 y sin duda lo mejor de todo el año fuiste tú. Gracias por cada sonrisa, cada abrazo, cada paseo y por compartir conmigo tantos momentos bonitos.\n\nPara este 2027 te deseo mucha salud, tranquilidad y ganas para seguir cumpliendo todo lo que sueñas. Que Dios te bendiga a ti y a tu mamá, y que les regale un año lleno de cosas buenas. Tú sabes que eres capaz de lograr todo, y yo siempre voy a estar aquí para apoyarte en lo que necesites.\n\nOjalá este nuevo año nos siga regalando muchos momentos felices juntos y pueda seguir viéndote sonreír muchos meses y años más. Feliz Año Nuevo, mi vida. Te amo con todo mi corazón.',
+    'Mi dulce princesa, se nos va el 2026 y sin duda lo mejor de todo el año fuiste tú. Honestamente no tengo palabras para agradecerte todo lo que haces y has hecho por mí: cada sonrisa, cada abrazo, cada paseo, tu apoyo y ese amor tan bonito que valoro con todo mi corazón y que nunca quisiera perder.\n\nEres ese rayito de luz que me da ganas de seguir cada día, la persona que con un simple mensaje de buenos días me alegra la mañana y con un mensaje de buenas noches me manda a dormir feliz. Hoy es el final de un año, pero es el único final que quiero vivir contigo; porque si me pongo a pensar en finales, nunca quisiera que tú y yo tengamos uno.\n\nQuiero seguir compartiendo muchos más momentos a tu lado y cuidar siempre lo nuestro para que nada nos aleje. Veo tanto potencial en ti y me encantaría estar ahí viendo cómo avanzas y consigues todo lo que quieres, siendo parte de cada uno de tus triunfos.\n\nPara este 2027 te deseo mucha salud, tranquilidad y ganas para seguir cumpliendo todo lo que sueñas. Que Dios te bendiga a ti y a tu mamá y les regale un año lleno de cosas buenas. Nunca dudes ni olvides que tienes a alguien que siempre te va a apoyar y que daría todo por ti. Ojalá sigamos sumando muchos meses y años más juntos. Feliz Año Nuevo, mi vida. Te amo con todo mi corazón.',
   author: 'Con todo mi amor, Kevin ❤️',
 };

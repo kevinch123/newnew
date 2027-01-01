@@ -241,26 +241,50 @@ export default function Months({ onBack, onNavigate, onReplayTour }) {
           Un espacio para recordar y celebrar cada paso de nuestro camino juntos.
         </p>
 
-        {onReplayTour && (
-          <button
-            onClick={onReplayTour}
-            style={{
-              padding: '9px 20px',
-              background: 'rgba(201,168,76,0.1)',
-              border: '1px solid rgba(201,168,76,0.38)',
-              borderRadius: '999px',
-              color: '#f5e09a',
-              fontFamily: "'Jost', sans-serif",
-              fontSize: '11px',
-              letterSpacing: '1.5px',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              backdropFilter: 'blur(8px)',
-            }}
-          >
-            ✨ Repetir recorrido (Mes 7 → 9)
-          </button>
-        )}
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
+          {onReplayTour && (
+            <button
+              onClick={onReplayTour}
+              style={{
+                padding: '9px 20px',
+                background: 'rgba(201,168,76,0.1)',
+                border: '1px solid rgba(201,168,76,0.38)',
+                borderRadius: '999px',
+                color: '#f5e09a',
+                fontFamily: "'Jost', sans-serif",
+                fontSize: '11px',
+                letterSpacing: '1.5px',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              ✨ Revivir dinámicas (Mes 7 → 9)
+            </button>
+          )}
+
+          {APP_CONFIG.features.enableYearRecap && onNavigate && (
+            <button
+              onClick={() => onNavigate('recap')}
+              style={{
+                padding: '9px 20px',
+                background: 'linear-gradient(135deg, rgba(201,168,76,0.28), rgba(192,56,85,0.22))',
+                border: '1px solid rgba(245,224,154,0.6)',
+                borderRadius: '999px',
+                color: '#f5e09a',
+                fontFamily: "'Jost', sans-serif",
+                fontSize: '11px',
+                fontWeight: 500,
+                letterSpacing: '1.5px',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              🎆 Ver Especial Fin de Año 2026 → 2027
+            </button>
+          )}
+        </div>
       </div>
 
       <div style={{
